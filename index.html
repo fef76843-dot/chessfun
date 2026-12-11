@@ -24,6 +24,7 @@
       --sq-select: rgba(246, 246, 105, 0.78);
       --sq-last: rgba(205, 210, 106, 0.58);
       --border: #3d3b37;
+      --pw: #ffffff; --pb: #1b1b1b; --ps: #111111; --pd: #ececec;
     }
     body.theme-blue   { --sq-light: #dee3e6; --sq-dark: #8ca2ad; }
     body.theme-brown  { --sq-light: #f0d9b5; --sq-dark: #b58863; }
@@ -180,6 +181,53 @@
     .promo-btn:hover { background: var(--accent); }
     .promo-btn svg { width: 100%; height: 100%; }
     footer { color: var(--text-muted); font-size: 0.75rem; padding: 14px 0 24px; text-align: center; }
+
+    .streak-chip { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); padding: 5px 11px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+    .streak-chip.hot { color: #ffb347; border-color: #b9792b; }
+    .streak-chip.risk { animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 4px rgba(255, 179, 71, 0.25); } }
+
+    .evalbar { position: relative; height: 14px; background: #111; border-radius: 7px; overflow: hidden; border: 1px solid var(--border); }
+    .evalfill { height: 100%; width: 50%; background: #f3f3f2; transition: width 0.25s; }
+    .evalbar span { position: absolute; right: 8px; top: -1px; font-size: 0.68rem; font-weight: 800; color: #fff; mix-blend-mode: difference; }
+    .review-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .review-row .mini-btn { min-width: 44px; padding: 6px 10px; }
+    .review-row span { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; min-width: 150px; text-align: center; }
+    .square.hint-from::after, .square.hint-to::after { content: ""; position: absolute; inset: 0; background: rgba(70, 150, 255, 0.55); pointer-events: none; z-index: 1; }
+
+    .dlg-overlay { position: fixed; inset: 0; background: rgba(10, 9, 8, 0.82); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .dlg-overlay.show { display: flex; }
+    .dlg { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 540px; max-height: 90vh; overflow: auto; padding: 18px; user-select: text; }
+    .dlg-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .dlg h2 { font-size: 1.2rem; }
+    .dlg h4 { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin: 16px 0 8px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+    .stat-box b { display: block; font-size: 1.15rem; color: var(--accent); }
+    .stat-box small { color: var(--text-muted); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; }
+    .cal { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; }
+    .cal-day { aspect-ratio: 1 / 1; border-radius: 5px; background: var(--bg-dark); border: 1px solid var(--border); font-size: 0.65rem; display: flex; align-items: center; justify-content: center; color: var(--text-muted); }
+    .cal-day.on { background: #e8892b; border-color: #ffb347; color: #fff; font-weight: 800; }
+    .cal-day.today { outline: 2px solid var(--accent); }
+    .av-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .av-btn { background: var(--bg-card); border: 2px solid transparent; border-radius: 8px; font-size: 1.3rem; padding: 4px 8px; cursor: pointer; }
+    .av-btn.sel { border-color: var(--accent); }
+    .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .badge { background: var(--bg-dark); border: 1px solid var(--border); border-radius: 8px; padding: 8px; display: grid; grid-template-columns: 32px 1fr; column-gap: 8px; opacity: 0.55; }
+    .badge.got { opacity: 1; border-color: var(--accent); }
+    .badge .b-ico { grid-row: span 2; font-size: 1.5rem; align-self: center; }
+    .badge .b-name { font-weight: 800; font-size: 0.85rem; }
+    .badge .b-desc { font-size: 0.7rem; color: var(--text-muted); }
+    .dlg ul { list-style: none; font-size: 0.8rem; display: grid; gap: 4px; color: var(--text-muted); }
+    .dlg textarea { width: 100%; height: 70px; background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); border-radius: 7px; padding: 8px; font-family: monospace; font-size: 0.72rem; user-select: text; resize: vertical; }
+    .dlg .note { font-size: 0.74rem; color: var(--text-muted); margin-top: 6px; line-height: 1.4; }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .row > button { flex: 0 0 auto; }
+
+    .toast-host { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
+    .toast { background: var(--bg-card); border: 1px solid var(--accent); color: var(--text-main); padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); transition: opacity 0.4s, transform 0.4s; }
+    .toast.out { opacity: 0; transform: translateY(8px); }
   </style>
 </head>
 <body>
@@ -195,6 +243,8 @@
         <span class="elo-val" id="headerElo">800</span>
       </div>
       <div class="record-pill" id="headerRecord">0W • 0L • 0D</div>
+      <button class="streak-chip" id="streakChip" title="Daily streak">🔥 0</button>
+      <button class="icon-toggle-btn" id="profileBtn" title="Profile, badges and skins">😎 Guest</button>
       <button class="icon-toggle-btn" id="soundToggleBtn" title="Toggle sound (M)">🔊 Sound On</button>
     </div>
   </header>
@@ -251,6 +301,14 @@
           <div class="turn-indicator active" id="bottomTurnBadge">Your Turn</div>
           <div class="clock-box active" id="bottomClock">10:00</div>
         </div>
+      </div>
+      <div class="evalbar" title="Position evaluation (white advantage fills from the left)"><div class="evalfill" id="evalFill"></div><span id="evalText">0.0</span></div>
+      <div class="review-row">
+        <button class="mini-btn" id="revFirst" title="First position (Home)">⏮</button>
+        <button class="mini-btn" id="revPrev" title="Back (←)">◀</button>
+        <span id="revLabel">Live position</span>
+        <button class="mini-btn" id="revNext" title="Forward (→)">▶</button>
+        <button class="mini-btn" id="revLast" title="Back to live (End)">⏭</button>
       </div>
     </section>
 
@@ -349,10 +407,23 @@
         </div>
       </div>
 
+      <div class="two-col-controls">
+        <div class="control-group">
+          <label for="pieceSelect">Piece Set</label>
+          <select id="pieceSelect"></select>
+        </div>
+        <div class="control-group">
+          <label>Daily Challenge</label>
+          <button class="mini-btn" id="dailyBtn" style="padding:9px 6px;">🎯 Daily</button>
+        </div>
+      </div>
+
       <div class="btn-grid">
         <button class="btn btn-primary" id="newGameBtn">＋ Start New Game</button>
         <button class="btn btn-secondary" id="undoBtn" title="Undo your last move (vs Bots only) — U">↩ Undo Move</button>
         <button class="btn btn-secondary" id="flipBtn" title="Flip board — F">⇅ Flip Board</button>
+        <button class="btn btn-secondary" id="hintBtn" title="Show a strong move (H). Makes a rated game unrated.">💡 Hint</button>
+        <button class="btn btn-secondary" id="pgnBtn" title="Copy the game as PGN">📋 Copy PGN</button>
         <button class="btn btn-secondary" id="pauseBotBtn" style="display:none;">⏸ Pause Match</button>
         <button class="btn btn-danger" id="resignBtn">🏳️ Resign</button>
       </div>
@@ -365,6 +436,14 @@
       <div class="kbd-note"><kbd>N</kbd> new game · <kbd>U</kbd> undo · <kbd>F</kbd> flip · <kbd>M</kbd> sound</div>
     </aside>
   </main>
+
+  <div class="dlg-overlay" id="profileDlg" role="dialog" aria-modal="true" aria-label="Profile">
+    <div class="dlg">
+      <div class="dlg-head"><h2>Your Profile</h2><button class="mini-btn" id="pfClose" aria-label="Close">✕</button></div>
+      <div id="pfBody"></div>
+    </div>
+  </div>
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
 
   <footer>ChessFun — free chess, no sign-up. Your rating is saved in this browser.</footer>
 
@@ -385,6 +464,13 @@
         bN: `<svg viewBox="0 0 45 45"><g fill="none" fill-rule="evenodd" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18" fill="#1b1b1b"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10" fill="#1b1b1b"/><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z" fill="#ececec" stroke="#ececec"/><path d="M 15 15.5 A 0.5 1.5 0 1 1 14,15.5 A 0.5 1.5 0 1 1 15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)" fill="#ececec" stroke="#ececec"/><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z" fill="#ececec" stroke="none"/></g></svg>`,
         bP: `<svg viewBox="0 0 45 45"><path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#1b1b1b" stroke="#111" stroke-width="1.6" stroke-linecap="round"/></svg>`
       };
+
+      // Make piece colours skinnable through CSS variables
+      Object.keys(PIECE_SVGS).forEach(k => {
+        PIECE_SVGS[k] = PIECE_SVGS[k]
+          .replace(/="#fff"/g, '="var(--pw)"').replace(/="#1b1b1b"/g, '="var(--pb)"')
+          .replace(/="#111"/g, '="var(--ps)"').replace(/="#ececec"/g, '="var(--pd)"');
+      });
 
       const PIECE_VALUES = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
       const UNICODE_CAPTURED = {
@@ -423,7 +509,8 @@
             const opt = document.createElement("option");
             opt.value = key;
             opt.textContent = `${b.avatar} ${b.name} (${b.rating})`;
-            if ((idx === 0 || idx === 1) && key === "nadia") opt.selected = true;
+            if (idx === 0 && key === "mateo") opt.selected = true;
+            if (idx === 1 && key === "nadia") opt.selected = true;
             if (idx === 2 && key === "mateo") opt.selected = true;
             sel.appendChild(opt);
           });
@@ -439,33 +526,59 @@
       }
 
       // --- Persistence ---
-      const STORAGE_KEY = "chessfun_player_stats_v1";
-      const PREFS_KEY = "chessfun_prefs_v1";
+      const CUR_KEY = "chessfun_current_profile";
+      let currentProfile = (() => { try { return localStorage.getItem(CUR_KEY) || "Guest"; } catch (e) { return "Guest"; } })();
+      const statsKey = () => "chessfun_stats_v2:" + currentProfile;
+      const prefsKey = () => "chessfun_prefs_v2:" + currentProfile;
+
+      function defaultStats() {
+        return { elo: 1200, peak: 1200, wins: 0, losses: 0, draws: 0, games: 0, finished: 0, streak: 0, bestStreak: 0,
+                 lastDay: null, days: [], badges: [], beat: {}, dailyWins: 0, dailyDone: null, avatar: "😎" };
+      }
+      function sanitizeStats(p) {
+        const d = defaultStats();
+        const n = (v, def, lo = 0, hi = 1e9) => { v = Number(v); return Number.isFinite(v) ? Math.min(hi, Math.max(lo, Math.round(v))) : def; };
+        const dateRe = /^\d{4}-\d{2}-\d{2}$/;
+        return {
+          elo: n(p.elo, d.elo, 100, 4000), peak: n(p.peak, d.peak, 100, 4000),
+          wins: n(p.wins, 0), losses: n(p.losses, 0), draws: n(p.draws, 0), games: n(p.games, 0), finished: n(p.finished, 0),
+          streak: n(p.streak, 0, 0, 100000), bestStreak: n(p.bestStreak, 0, 0, 100000), dailyWins: n(p.dailyWins, 0),
+          lastDay: typeof p.lastDay === "string" && dateRe.test(p.lastDay) ? p.lastDay : null,
+          dailyDone: typeof p.dailyDone === "string" && dateRe.test(p.dailyDone) ? p.dailyDone : null,
+          days: Array.isArray(p.days) ? p.days.filter(x => typeof x === "string" && dateRe.test(x)).slice(-60) : [],
+          badges: Array.isArray(p.badges) ? p.badges.filter(x => typeof x === "string" && x.length < 30) : [],
+          beat: p.beat && typeof p.beat === "object" ? Object.fromEntries(Object.keys(p.beat).filter(k => BOT_PROFILES[k]).map(k => [k, true])) : {},
+          avatar: typeof p.avatar === "string" && p.avatar.length <= 8 ? p.avatar : "😎"
+        };
+      }
       let playerStats = loadPlayerStats();
       let prefs = loadPrefs();
 
       function loadPlayerStats() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(statsKey());
           if (raw) {
             const p = JSON.parse(raw);
-            if (typeof p.elo === "number") return { elo: p.elo, wins: p.wins || 0, losses: p.losses || 0, draws: p.draws || 0 };
+            if (p && typeof p.elo === "number") return sanitizeStats(p);
           }
         } catch (e) {}
-        return { elo: 800, wins: 0, losses: 0, draws: 0 };
+        return defaultStats();
       }
-      function savePlayerStats() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(playerStats)); } catch (e) {} }
+      function savePlayerStats() { try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {} }
       function loadPrefs() {
-        try { const raw = localStorage.getItem(PREFS_KEY); if (raw) return Object.assign({ theme: "green", sound: true }, JSON.parse(raw)); } catch (e) {}
-        return { theme: "green", sound: true };
+        try { const raw = localStorage.getItem(prefsKey()); if (raw) return Object.assign({ theme: "green", pieces: "classic", sound: true }, JSON.parse(raw)); } catch (e) {}
+        return { theme: "green", pieces: "classic", sound: true };
       }
-      function savePrefs() { try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {} }
+      function savePrefs() { try { localStorage.setItem(prefsKey(), JSON.stringify(prefs)); } catch (e) {} }
 
       function updateEloAfterBotGame(outcomeScore) {
         const botRating = BOT_PROFILES[settings.botLevel].rating;
         const expected = 1 / (1 + Math.pow(10, (botRating - playerStats.elo) / 400));
-        const delta = Math.round(32 * (outcomeScore - expected));
+        const k = (playerStats.games || 0) < 20 ? 40 : 24;   // bigger swings while your rating settles
+        const delta = Math.round(k * (outcomeScore - expected));
         playerStats.elo = Math.max(100, playerStats.elo + delta);
+        playerStats.peak = Math.max(playerStats.peak || 0, playerStats.elo);
+        playerStats.games = (playerStats.games || 0) + 1;
         if (outcomeScore === 1) playerStats.wins++;
         else if (outcomeScore === 0) playerStats.losses++;
         else playerStats.draws++;
@@ -534,6 +647,9 @@
       let botThinking = false;
       let botVsBotPaused = false;
       let animateSquare = null; // destination square of last move, for a little pop
+      let viewIndex = null;     // null = live board, otherwise reviewing an earlier position
+      let hintMove = null;
+      let pendingDaily = false;
 
       // --- DOM ---
       const $ = id => document.getElementById(id);
@@ -664,6 +780,7 @@
         return {
           board: createInitialBoard(), turn: "w", castling: { wK: true, wQ: true, bK: true, bQ: true },
           enPassant: null, halfMoveClock: 0, moveHistory: [], snapshots: [], positions: [], lastMove: null,
+          plies: [{ board: createInitialBoard(), lastMove: null }], startFen: null, result: null,
           captured: { w: [], b: [] }, clocks: { w: timeControl, b: timeControl },
           gameOver: false, resultTitle: "", resultSubtitle: "", eloDelta: null
         };
@@ -677,7 +794,7 @@
           halfMoveClock: s.halfMoveClock,
           moveHistory: s.moveHistory,           // treated as immutable; executeMove builds a new array
           positions: s.positions,               // same
-          snapshots: s.snapshots,
+          snapshots: s.snapshots, plies: s.plies, startFen: s.startFen, result: s.result,
           lastMove: s.lastMove ? { from: { ...s.lastMove.from }, to: { ...s.lastMove.to } } : null,
           captured: { w: [...s.captured.w], b: [...s.captured.b] },
           clocks: { w: s.clocks.w, b: s.clocks.b },
@@ -883,14 +1000,16 @@
 
       function concludeGame(s, title, subtitle, winnerColor) {
         s.gameOver = true; s.resultTitle = title; s.resultSubtitle = subtitle;
+        s.result = winnerColor === "w" ? "1-0" : winnerColor === "b" ? "0-1" : "1/2-1/2";
         stopClock();
         playSound("gameover");
-        if (settings.mode === "bot") {
+        if (settings.mode === "bot" && !settings.hintUsed) {
           let score = 0.5;
           if (winnerColor === settings.playerColor) score = 1;
           else if (winnerColor) score = 0;
           s.eloDelta = updateEloAfterBotGame(score);
         } else s.eloDelta = null;
+        if (settings.mode !== "botvsbot" && !settings.customEditing) recordFinished(winnerColor);
       }
 
       function evaluateGameStatus(s) {
@@ -1031,6 +1150,8 @@
         const next = applyMoveToState(prev, move);
         next.moveHistory = [...prev.moveHistory, { san: formatSAN(prev, move, next), color: prev.turn }];
         next.positions = [...prev.positions, positionKey(next)];
+        next.plies = [...prev.plies, { board: next.board.map(row => row.map(x => (x ? { ...x } : null))), lastMove: next.lastMove }];
+        viewIndex = null; hintMove = null;
         evaluateGameStatus(next);
 
         state = next;
@@ -1077,7 +1198,7 @@
         // keep the running clocks rather than rewinding time
         restored.clocks = { ...state.clocks };
         state = restored;
-        animateSquare = null;
+        animateSquare = null; hintMove = null; viewIndex = null;
         fenInput.value = boardToFEN(state);
         if (!clockInterval && settings.timeControl > 0) startClock();
         renderAll();
@@ -1103,6 +1224,7 @@
         newGameBtn.textContent = "▶ Play Custom Position";
         pauseBotBtn.style.display = "none"; resignBtn.style.display = "none";
         state = newState(parseInt(timeSelect.value, 10));
+        viewIndex = null; hintMove = null; settings.hintUsed = false; settings.daily = false;
         state.turn = customTurnSelect.value;
         state.castling = { wK: false, wQ: false, bK: false, bQ: false };
         fenInput.value = boardToFEN(state);
@@ -1124,6 +1246,9 @@
         state.clocks = { w: settings.timeControl, b: settings.timeControl };
         state.moveHistory = []; state.snapshots = []; state.lastMove = null; state.gameOver = false;
         state.positions = [positionKey(state)];
+        state.plies = [{ board: state.board.map(row => row.map(x => (x ? { ...x } : null))), lastMove: null }];
+        state.startFen = boardToFEN(state); state.result = null;
+        settings.hintUsed = false; settings.daily = false; viewIndex = null; hintMove = null;
         newGameBtn.textContent = "🛠️ Edit Board Again";
         resignBtn.style.display = "inline-flex";
         evaluateGameStatus(state);
@@ -1161,6 +1286,8 @@
         resignBtn.style.display = settings.mode === "botvsbot" ? "none" : "inline-flex";
 
         state = newState(settings.timeControl);
+        viewIndex = null; hintMove = null; settings.hintUsed = false;
+        settings.daily = pendingDaily; pendingDaily = false;
         state.positions = [positionKey(state)];
         fenInput.value = boardToFEN(state);
         renderAll();
@@ -1183,6 +1310,7 @@
           renderBoard(); renderPlayerBars();
           return;
         }
+        if (viewIndex !== null) { viewIndex = null; renderBoard(); renderReviewControls(); return; }
         if (state.gameOver || botThinking || pendingPromotionMove || isBotTurnNow()) return;
 
         const matching = legalMovesForSelected.filter(m => m.to.r === r && m.to.c === c);
@@ -1225,7 +1353,7 @@
 
       // --- Rendering ---
       function renderAll() {
-        renderHeaderStats(); renderBoard(); renderPlayerBars(); renderClocks(); renderHistory();
+        renderHeaderStats(); renderBoard(); renderPlayerBars(); renderClocks(); renderHistory(); renderEval(); renderReviewControls();
         updateStatusBanner(); updateUndoButton();
         if (state.gameOver) {
           gameOverTitle.textContent = state.resultTitle;
@@ -1242,12 +1370,15 @@
 
       function renderHeaderStats() {
         $("headerElo").textContent = playerStats.elo;
+        renderStreakChip();
         $("headerRecord").textContent = `${playerStats.wins}W • ${playerStats.losses}L • ${playerStats.draws}D`;
       }
 
       function renderBoard() {
         boardEl.innerHTML = "";
-        const checkPos = !settings.customEditing && isInCheck(state.board, state.turn) ? findKing(state.board, state.turn) : null;
+        const view = viewIndex !== null ? state.plies[viewIndex] : null;
+        const B = view ? view.board : state.board;
+        const checkPos = !view && !settings.customEditing && isInCheck(state.board, state.turn) ? findKing(state.board, state.turn) : null;
         for (let vr = 0; vr < 8; vr++) for (let vc = 0; vc < 8; vc++) {
           const r = settings.flipped ? 7 - vr : vr, c = settings.flipped ? 7 - vc : vc;
           const sq = document.createElement("div");
@@ -1255,22 +1386,26 @@
           sq.setAttribute("role", "gridcell");
           sq.setAttribute("aria-label", sqToAlg(r, c));
 
-          const lm = state.lastMove;
+          const lm = view ? view.lastMove : state.lastMove;
           if (lm && ((lm.from.r === r && lm.from.c === c) || (lm.to.r === r && lm.to.c === c))) sq.classList.add("last-move");
-          if (selectedSq && selectedSq.r === r && selectedSq.c === c) sq.classList.add("selected");
+          if (!view && selectedSq && selectedSq.r === r && selectedSq.c === c) sq.classList.add("selected");
+          if (!view && hintMove) {
+            if (hintMove.from.r === r && hintMove.from.c === c) sq.classList.add("hint-from");
+            if (hintMove.to.r === r && hintMove.to.c === c) sq.classList.add("hint-to");
+          }
           if (checkPos && checkPos.r === r && checkPos.c === c) sq.classList.add("in-check");
 
           if (vc === 0) { const l = document.createElement("span"); l.className = "coord-rank"; l.textContent = 8 - r; sq.appendChild(l); }
           if (vr === 7) { const l = document.createElement("span"); l.className = "coord-file"; l.textContent = String.fromCharCode(97 + c); sq.appendChild(l); }
 
-          const piece = state.board[r][c];
+          const piece = B[r][c];
           if (piece) {
             const d = document.createElement("div");
             d.className = "piece" + (animateSquare && animateSquare.r === r && animateSquare.c === c ? " pop" : "");
             d.innerHTML = PIECE_SVGS[piece.color + piece.type.toUpperCase()];
             sq.appendChild(d);
           }
-          if (legalMovesForSelected.some(m => m.to.r === r && m.to.c === c)) {
+          if (!view && legalMovesForSelected.some(m => m.to.r === r && m.to.c === c)) {
             const h = document.createElement("div");
             h.className = piece ? "hint-ring" : "hint-dot";
             sq.appendChild(h);
@@ -1312,7 +1447,7 @@
             const bot = BOT_PROFILES[color === "w" ? settings.whiteBot : settings.blackBot];
             return { name: `${bot.name} (${color === "w" ? "White" : "Black"})`, rating: bot.rating, avatar: bot.avatar };
           }
-          if (color === settings.playerColor) return { name: `You (${color === "w" ? "White" : "Black"})`, rating: playerStats.elo, avatar: "😎" };
+          if (color === settings.playerColor) return { name: `You (${color === "w" ? "White" : "Black"})`, rating: playerStats.elo, avatar: playerStats.avatar || "😎" };
           const bot = BOT_PROFILES[settings.botLevel];
           return { name: `${bot.name} (${color === "w" ? "White" : "Black"})`, rating: bot.rating, avatar: bot.avatar };
         }
@@ -1460,12 +1595,331 @@
         else triggerBotTurn();
       });
 
-      function applyTheme(name) {
-        document.body.classList.remove("theme-brown", "theme-blue", "theme-purple");
-        if (name !== "green") document.body.classList.add("theme-" + name);
-        themeSelect.value = name;
+      // ===== Skins & unlocks =====
+      const pieceSelect = $("pieceSelect");
+      const peak = s => Math.max(s.peak || 0, s.elo || 0);
+      const BOARD_SKINS = [
+        { id: "green",    name: "Tournament Green", light: "#ebecd0", dark: "#779556" },
+        { id: "brown",    name: "Classic Wood",     light: "#f0d9b5", dark: "#b58863" },
+        { id: "blue",     name: "Ice Blue",         light: "#dee3e6", dark: "#8ca2ad" },
+        { id: "purple",   name: "Royal Purple",     light: "#e8e0f0", dark: "#7b6199" },
+        { id: "coral",    name: "Coral Reef",       light: "#ffe8d6", dark: "#e07a5f", lock: { desc: "Finish 5 rated games",   test: s => s.games >= 5 } },
+        { id: "marble",   name: "Marble",           light: "#e9e9ec", dark: "#8d8f9a", lock: { desc: "Win 3 games",           test: s => s.wins >= 3 } },
+        { id: "midnight", name: "Midnight",         light: "#9aa5c0", dark: "#2f3a5a", lock: { desc: "Reach a 3-day streak",  test: s => s.bestStreak >= 3 } },
+        { id: "candy",    name: "Candy",            light: "#ffe3f1", dark: "#f06fb0", lock: { desc: "Reach 1300 rating",     test: s => peak(s) >= 1300 } },
+        { id: "gold",     name: "Golden Hour",      light: "#f6e7b4", dark: "#c9a227", lock: { desc: "Reach 1600 rating",     test: s => peak(s) >= 1600 } },
+        { id: "neon",     name: "Neon Night",       light: "#2b2f45", dark: "#12141f", lock: { desc: "Reach a 7-day streak",  test: s => s.bestStreak >= 7 } }
+      ];
+      const PIECE_SETS = [
+        { id: "classic", name: "Classic",           pw: "#ffffff", pb: "#1b1b1b", ps: "#111111", pd: "#ececec" },
+        { id: "cream",   name: "Cream & Espresso",  pw: "#fbf1d9", pb: "#4a2f1d", ps: "#2a190d", pd: "#e8d5b0", lock: { desc: "Finish 3 games",         test: s => s.finished >= 3 } },
+        { id: "ruby",    name: "Ruby & Sapphire",   pw: "#ff8a95", pb: "#4a78d4", ps: "#1b1030", pd: "#ffffff", lock: { desc: "Win a game",             test: s => s.wins >= 1 } },
+        { id: "gold",    name: "Gold & Obsidian",   pw: "#f4d35e", pb: "#16161d", ps: "#3a2c00", pd: "#f4d35e", lock: { desc: "Reach a 5-day streak",   test: s => s.bestStreak >= 5 } },
+        { id: "neon",    name: "Neon Duel",         pw: "#7dfcff", pb: "#ff4fd8", ps: "#08080f", pd: "#ffffff", lock: { desc: "Reach 1400 rating",      test: s => peak(s) >= 1400 } },
+        { id: "jade",    name: "Jade & Onyx",       pw: "#b8f2d0", pb: "#1f3d36", ps: "#0b1d19", pd: "#b8f2d0", lock: { desc: "Win 10 games",           test: s => s.wins >= 10 } },
+        { id: "ghost",   name: "Ghost",             pw: "#f5f7ff", pb: "#8a8fa3", ps: "#454a5e", pd: "#f5f7ff", lock: { desc: "Earn 6 badges",          test: s => (s.badges || []).length >= 6 } }
+      ];
+      const skinOpen = sk => !sk.lock || sk.lock.test(playerStats);
+      const unlockedNames = () => [...BOARD_SKINS.filter(skinOpen).map(s => "Board: " + s.name), ...PIECE_SETS.filter(skinOpen).map(s => "Pieces: " + s.name)];
+
+      function populateSkinSelects() {
+        const fill = (sel, list, cur) => {
+          sel.innerHTML = "";
+          list.forEach(sk => {
+            const o = document.createElement("option");
+            const open = skinOpen(sk);
+            o.value = sk.id;
+            o.textContent = open ? sk.name : `🔒 ${sk.name} — ${sk.lock.desc}`;
+            o.disabled = !open;
+            sel.appendChild(o);
+          });
+          sel.value = list.some(s => s.id === cur && skinOpen(s)) ? cur : list[0].id;
+        };
+        fill(themeSelect, BOARD_SKINS, prefs.theme);
+        fill(pieceSelect, PIECE_SETS, prefs.pieces);
+      }
+      function applyTheme(id) {
+        const sk = BOARD_SKINS.find(s => s.id === id && skinOpen(s)) || BOARD_SKINS[0];
+        document.documentElement.style.setProperty("--sq-light", sk.light);
+        document.documentElement.style.setProperty("--sq-dark", sk.dark);
+        themeSelect.value = sk.id;
+      }
+      function applyPieces(id) {
+        const sk = PIECE_SETS.find(s => s.id === id && skinOpen(s)) || PIECE_SETS[0];
+        const st = document.documentElement.style;
+        st.setProperty("--pw", sk.pw); st.setProperty("--pb", sk.pb); st.setProperty("--ps", sk.ps); st.setProperty("--pd", sk.pd);
+        pieceSelect.value = sk.id;
       }
       themeSelect.addEventListener("change", () => { prefs.theme = themeSelect.value; savePrefs(); applyTheme(prefs.theme); });
+      pieceSelect.addEventListener("change", () => { prefs.pieces = pieceSelect.value; savePrefs(); applyPieces(prefs.pieces); renderAll(); });
+
+      // ===== Toasts =====
+      function toast(msg) {
+        const host = $("toastHost");
+        const el = document.createElement("div");
+        el.className = "toast"; el.textContent = msg;
+        host.appendChild(el);
+        setTimeout(() => el.classList.add("out"), 3600);
+        setTimeout(() => el.remove(), 4100);
+      }
+
+      // ===== Streaks, badges, daily challenge =====
+      const fmtDate = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const TODAY = () => fmtDate(new Date());
+      const dayDiff = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000);
+      function effStreak() {
+        const s = playerStats;
+        if (!s.lastDay) return 0;
+        return dayDiff(s.lastDay, TODAY()) <= 1 ? s.streak : 0;
+      }
+      const BADGES = [
+        { id: "first",  icon: "♟️", name: "First Game",      desc: "Finish a game",                 test: s => s.finished >= 1 },
+        { id: "win1",   icon: "🏅", name: "First Win",       desc: "Win a rated game",              test: s => s.wins >= 1 },
+        { id: "win10",  icon: "🥇", name: "Ten Wins",        desc: "Win 10 rated games",            test: s => s.wins >= 10 },
+        { id: "str3",   icon: "🔥", name: "On Fire",         desc: "3-day streak",                  test: s => s.bestStreak >= 3 },
+        { id: "str7",   icon: "🌋", name: "Week Warrior",    desc: "7-day streak",                  test: s => s.bestStreak >= 7 },
+        { id: "str30",  icon: "☄️", name: "Unstoppable",     desc: "30-day streak",                 test: s => s.bestStreak >= 30 },
+        { id: "r1400",  icon: "📈", name: "Club Player",     desc: "Reach 1400 rating",             test: s => peak(s) >= 1400 },
+        { id: "r1800",  icon: "🚀", name: "Expert",          desc: "Reach 1800 rating",             test: s => peak(s) >= 1800 },
+        { id: "daily1", icon: "🎯", name: "Daily Victor",    desc: "Win a daily challenge",         test: s => s.dailyWins >= 1 },
+        { id: "gm",     icon: "👑", name: "Giant Slayer",    desc: "Beat Grandmaster X",            test: s => !!(s.beat && s.beat.magnus) }
+      ];
+      const AVATARS = ["😎", "🦊", "🐼", "🐯", "🦄", "🐲", "🤖", "👽", "🦉", "🐙", "🧙", "🥷"];
+
+      function checkBadges() {
+        const have = playerStats.badges || (playerStats.badges = []);
+        BADGES.forEach(b => {
+          if (!have.includes(b.id) && b.test(playerStats)) { have.push(b.id); toast(`${b.icon} Badge unlocked: ${b.name}`); }
+        });
+      }
+      function recordFinished(winnerColor) {
+        const s = playerStats, today = TODAY();
+        const before = unlockedNames();
+        s.finished = (s.finished || 0) + 1;
+        if (s.lastDay !== today) {
+          const gap = s.lastDay ? dayDiff(s.lastDay, today) : 99;
+          s.streak = gap === 1 ? (s.streak || 0) + 1 : 1;
+          s.lastDay = today;
+          s.bestStreak = Math.max(s.bestStreak || 0, s.streak);
+          s.days = [...(s.days || []), today].slice(-60);
+          toast(`🔥 ${s.streak}-day streak!`);
+        }
+        const human = settings.mode === "bot" ? settings.playerColor : null;
+        if (human && winnerColor === human && !settings.hintUsed) {
+          s.beat = Object.assign({}, s.beat, { [settings.botLevel]: true });
+          if (settings.daily && s.dailyDone !== today) { s.dailyDone = today; s.dailyWins = (s.dailyWins || 0) + 1; toast("🎯 Daily challenge complete!"); }
+        }
+        if (settings.mode === "bot" && settings.hintUsed) toast("Hint used — this game was unrated");
+        checkBadges();
+        savePlayerStats();
+        const fresh = unlockedNames().filter(n => !before.includes(n));
+        fresh.forEach(n => toast("🎨 New skin unlocked — " + n));
+        populateSkinSelects(); applyTheme(prefs.theme); applyPieces(prefs.pieces);
+        renderHeaderStats();
+      }
+      function dailyPick() {
+        const t = TODAY(); let h = 0;
+        for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+        const keys = Object.keys(BOT_PROFILES);
+        return { bot: keys[h % keys.length], side: (h >> 3) % 2 ? "b" : "w" };
+      }
+      function startDailyChallenge() {
+        const d = dailyPick();
+        selectModeTab("bot");
+        botSelect.value = d.bot; sideSelect.value = d.side;
+        pendingDaily = true;
+        startNewGame();
+        toast(`🎯 Daily challenge: beat ${BOT_PROFILES[d.bot].name} without hints`);
+      }
+      function renderStreakChip() {
+        const st = effStreak(), c = $("streakChip");
+        const atRisk = st > 0 && playerStats.lastDay !== TODAY();
+        c.textContent = "🔥 " + st;
+        c.classList.toggle("hot", st > 0);
+        c.classList.toggle("risk", atRisk);
+        c.title = atRisk ? "Play a game today to keep your streak!" : st > 0 ? `${st}-day streak` : "Finish a game today to start a streak";
+        $("profileBtn").textContent = (playerStats.avatar || "😎") + " " + currentProfile;
+        const d = dailyPick(), done = playerStats.dailyDone === TODAY();
+        $("dailyBtn").textContent = done ? "✅ Daily done" : `🎯 vs ${BOT_PROFILES[d.bot].name}`;
+        $("dailyBtn").title = `Daily Challenge: beat ${BOT_PROFILES[d.bot].name} (${BOT_PROFILES[d.bot].rating}) as ${d.side === "w" ? "White" : "Black"}, no hints`;
+      }
+
+      // ===== Hint, eval bar, review, PGN =====
+      function doHint() {
+        if (state.gameOver || settings.customEditing || settings.mode === "botvsbot" || isBotTurnNow() || botThinking || viewIndex !== null) return;
+        if (settings.mode === "bot" && !settings.hintUsed && !confirm("Using a hint makes this game unrated (no rating change). Continue?")) return;
+        statusBanner.textContent = "💡 Finding a strong move...";
+        setTimeout(() => {
+          const mv = chooseBotMove(state, "magnus");
+          if (!mv) return;
+          hintMove = mv;
+          if (settings.mode === "bot") settings.hintUsed = true;
+          renderBoard();
+          updateStatusBanner();
+        }, 30);
+      }
+      function renderEval() {
+        const fill = $("evalFill"), txt = $("evalText");
+        if (settings.customEditing) { fill.style.width = "50%"; txt.textContent = ""; return; }
+        const cp = evaluateBoard(state);
+        let pct = 100 / (1 + Math.exp(-cp / 400));
+        if (state.result === "1-0") pct = 100; else if (state.result === "0-1") pct = 0;
+        fill.style.width = pct.toFixed(1) + "%";
+        txt.textContent = state.result ? state.result : (cp >= 0 ? "+" : "") + (cp / 100).toFixed(1);
+      }
+      function renderReviewControls() {
+        const n = state.plies.length - 1;
+        const cur = viewIndex === null ? n : viewIndex;
+        $("revLabel").textContent = viewIndex === null ? (n === 0 ? "Live position" : `Live — move ${n}`) : `Reviewing move ${cur} of ${n}`;
+        $("revFirst").disabled = $("revPrev").disabled = cur === 0;
+        $("revNext").disabled = $("revLast").disabled = viewIndex === null;
+        $("hintBtn").disabled = state.gameOver || settings.customEditing || settings.mode === "botvsbot" || isBotTurnNow() || botThinking;
+        $("pgnBtn").disabled = state.moveHistory.length === 0;
+      }
+      function goView(i) {
+        const n = state.plies.length - 1;
+        if (i === null || i >= n) viewIndex = null; else viewIndex = Math.max(0, i);
+        renderBoard(); renderReviewControls();
+      }
+      function stepView(d) {
+        const n = state.plies.length - 1;
+        const cur = viewIndex === null ? n : viewIndex;
+        goView(Math.max(0, Math.min(n, cur + d)));
+      }
+      function pgnNames() {
+        if (settings.mode === "local") return ["Player 1", "Player 2"];
+        if (settings.mode === "botvsbot") return [BOT_PROFILES[settings.whiteBot].name, BOT_PROFILES[settings.blackBot].name];
+        if (settings.mode === "custom") return settings.customOpponent !== "local" ? [currentProfile, BOT_PROFILES[settings.customOpponent].name] : ["Player 1", "Player 2"];
+        const bot = BOT_PROFILES[settings.botLevel].name;
+        return settings.playerColor === "w" ? [currentProfile, bot] : [bot, currentProfile];
+      }
+      function buildPGN() {
+        const q = s => String(s).replace(/["\\]/g, "");
+        const [w, b] = pgnNames();
+        const res = state.result || "*";
+        let out = `[Event "ChessFun game"]\n[Site "ChessFun"]\n[Date "${TODAY().replace(/-/g, ".")}"]\n[White "${q(w)}"]\n[Black "${q(b)}"]\n[Result "${res}"]\n`;
+        if (state.startFen) out += `[SetUp "1"]\n[FEN "${state.startFen}"]\n`;
+        let mv = "";
+        state.moveHistory.forEach((m, i) => { if (i % 2 === 0) mv += (i / 2 + 1) + ". "; mv += m.san + " "; });
+        return out + "\n" + mv + res + "\n";
+      }
+      $("revFirst").addEventListener("click", () => goView(0));
+      $("revPrev").addEventListener("click", () => stepView(-1));
+      $("revNext").addEventListener("click", () => stepView(1));
+      $("revLast").addEventListener("click", () => goView(null));
+      $("hintBtn").addEventListener("click", doHint);
+      $("dailyBtn").addEventListener("click", startDailyChallenge);
+      $("pgnBtn").addEventListener("click", () => {
+        const pgn = buildPGN();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(pgn).then(() => toast("📋 PGN copied")).catch(() => prompt("Copy your PGN:", pgn));
+        else prompt("Copy your PGN:", pgn);
+      });
+
+      // ===== Profiles =====
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const cleanName = n => String(n || "").trim().replace(/[^\w .\-]/g, "").slice(0, 20).trim();
+      function listProfiles() {
+        const out = new Set([currentProfile]);
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("chessfun_stats_v2:")) out.add(k.slice("chessfun_stats_v2:".length));
+          }
+        } catch (e) {}
+        return [...out].sort();
+      }
+      function switchProfile(name) {
+        currentProfile = name;
+        try { localStorage.setItem(CUR_KEY, name); } catch (e) {}
+        playerStats = loadPlayerStats(); prefs = loadPrefs(); soundEnabled = prefs.sound;
+        populateSkinSelects(); applyTheme(prefs.theme); applyPieces(prefs.pieces); renderSoundBtn();
+        startNewGame();
+        renderProfile();
+      }
+      function exportCode() {
+        return btoa(unescape(encodeURIComponent(JSON.stringify({ v: 2, name: currentProfile, stats: playerStats, prefs }))));
+      }
+      function parseCode(code) {
+        try {
+          const o = JSON.parse(decodeURIComponent(escape(atob(String(code).trim()))));
+          const name = cleanName(o && o.name);
+          if (!o || o.v !== 2 || !name || typeof o.stats !== "object" || !o.stats) return null;
+          const p = o.prefs || {};
+          return { name, stats: sanitizeStats(o.stats), prefs: { theme: String(p.theme || "green"), pieces: String(p.pieces || "classic"), sound: p.sound !== false } };
+        } catch (e) { return null; }
+      }
+      function renderProfile() {
+        const s = playerStats, today = TODAY();
+        let cal = "";
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(); d.setDate(d.getDate() - i);
+          const key = fmtDate(d);
+          cal += `<div class="cal-day${(s.days || []).includes(key) ? " on" : ""}${key === today ? " today" : ""}" title="${key}">${d.getDate()}</div>`;
+        }
+        const badges = BADGES.map(b => {
+          const got = (s.badges || []).includes(b.id);
+          return `<div class="badge${got ? " got" : ""}"><span class="b-ico">${got ? b.icon : "🔒"}</span><span class="b-name">${esc(b.name)}</span><span class="b-desc">${esc(b.desc)}</span></div>`;
+        }).join("");
+        const locked = [...BOARD_SKINS.map(x => ({ kind: "Board", ...x })), ...PIECE_SETS.map(x => ({ kind: "Pieces", ...x }))].filter(x => !skinOpen(x));
+        const lockHtml = locked.length ? locked.map(x => `<li>🔒 <b>${esc(x.name)}</b> (${x.kind}) — ${esc(x.lock.desc)}</li>`).join("") : "<li>🎉 Everything unlocked!</li>";
+        const profs = listProfiles().map(n => `<option value="${esc(n)}"${n === currentProfile ? " selected" : ""}>${esc(n)}</option>`).join("");
+        const avs = AVATARS.map(a => `<button type="button" class="av-btn${a === (s.avatar || "😎") ? " sel" : ""}" data-act="avatar" data-v="${a}">${a}</button>`).join("");
+        const st = effStreak();
+        $("pfBody").innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-box"><b>${s.elo}</b><small>Rating</small></div>
+            <div class="stat-box"><b>${peak(s)}</b><small>Peak</small></div>
+            <div class="stat-box"><b>${s.wins}W ${s.losses}L ${s.draws}D</b><small>Record</small></div>
+            <div class="stat-box"><b>🔥 ${st}</b><small>Streak</small></div>
+            <div class="stat-box"><b>${s.bestStreak || 0}</b><small>Best streak</small></div>
+            <div class="stat-box"><b>${s.dailyWins || 0}</b><small>Daily wins</small></div>
+          </div>
+          <p class="note">New players start at 1200. Your first 20 rated games move your rating faster. Games where you use a hint are unrated.</p>
+          <h4>Last 14 days</h4><div class="cal">${cal}</div>
+          <h4>Avatar</h4><div class="av-grid">${avs}</div>
+          <h4>Badges (${(s.badges || []).length}/${BADGES.length})</h4><div class="badge-grid">${badges}</div>
+          <h4>Still locked</h4><ul>${lockHtml}</ul>
+          <h4>Profiles on this device</h4>
+          <div class="row"><select id="pfSwitch" data-act="switch">${profs}</select></div>
+          <div class="row" style="margin-top:8px"><input type="text" id="pfNewName" maxlength="20" placeholder="New profile name" /><button class="mini-btn" data-act="create">Create</button></div>
+          <h4>Move to another device</h4>
+          <textarea id="pfCode" placeholder="Save code appears here, or paste one to import"></textarea>
+          <div class="row" style="margin-top:8px"><button class="mini-btn" data-act="export">Export save code</button><button class="mini-btn" data-act="import">Import save code</button></div>
+          <p class="note">Profiles live in this browser — there are no passwords and nothing is sent to a server. Clearing site data erases them, so export a save code to keep a backup.</p>`;
+      }
+      $("pfBody").addEventListener("click", e => {
+        const t = e.target.closest("[data-act]");
+        if (!t) return;
+        const act = t.dataset.act;
+        if (act === "avatar") { playerStats.avatar = t.dataset.v; savePlayerStats(); renderProfile(); renderAll(); }
+        else if (act === "create") {
+          const name = cleanName($("pfNewName").value);
+          if (!name) { toast("Pick a name (letters, numbers, spaces)"); return; }
+          if (!listProfiles().includes(name)) {
+            currentProfile = name; playerStats = defaultStats(); prefs = { theme: "green", pieces: "classic", sound: soundEnabled };
+            savePlayerStats(); savePrefs();
+          }
+          switchProfile(name);
+        }
+        else if (act === "export") { $("pfCode").value = exportCode(); $("pfCode").select(); }
+        else if (act === "import") {
+          const parsed = parseCode($("pfCode").value);
+          if (!parsed) { toast("That save code isn't valid"); return; }
+          if (listProfiles().includes(parsed.name) && !confirm(`Replace the existing "${parsed.name}" profile with this save?`)) return;
+          currentProfile = parsed.name; playerStats = parsed.stats; prefs = parsed.prefs;
+          savePlayerStats(); savePrefs();
+          switchProfile(parsed.name);
+          toast("✅ Profile imported");
+        }
+      });
+      $("pfBody").addEventListener("change", e => {
+        if (e.target.dataset && e.target.dataset.act === "switch") switchProfile(e.target.value);
+      });
+      function openProfile() { renderProfile(); $("profileDlg").classList.add("show"); }
+      $("profileBtn").addEventListener("click", openProfile);
+      $("streakChip").addEventListener("click", openProfile);
+      $("pfClose").addEventListener("click", () => $("profileDlg").classList.remove("show"));
+      $("profileDlg").addEventListener("click", e => { if (e.target === $("profileDlg")) $("profileDlg").classList.remove("show"); });
 
       function renderSoundBtn() { soundToggleBtn.textContent = soundEnabled ? "🔊 Sound On" : "🔇 Sound Off"; }
       function toggleSound() { soundEnabled = !soundEnabled; prefs.sound = soundEnabled; savePrefs(); renderSoundBtn(); if (soundEnabled) playSound("move"); }
@@ -1480,12 +1934,20 @@
         else if (k === "u") handleUndo();
         else if (k === "f") flipBtn.click();
         else if (k === "m") toggleSound();
+        else if (k === "h") doHint();
+        else if (k === "arrowleft") { e.preventDefault(); stepView(-1); }
+        else if (k === "arrowright") { e.preventDefault(); stepView(1); }
+        else if (k === "home") { e.preventDefault(); goView(0); }
+        else if (k === "end") { e.preventDefault(); goView(null); }
+        else if (k === "escape") $("profileDlg").classList.remove("show");
       });
 
       // --- Init ---
       populateBotDropdowns();
       initCustomPalette();
+      populateSkinSelects();
       applyTheme(prefs.theme);
+      applyPieces(prefs.pieces);
       renderSoundBtn();
       renderHeaderStats();
       startNewGame();
