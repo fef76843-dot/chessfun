@@ -311,6 +311,11 @@
     @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
     .ach-view, .soc-view, #playView { animation: popIn .25s ease; }
     .toast { border-left: 4px solid var(--accent); box-shadow: 0 8px 26px rgba(0,0,0,0.4); }
+    .ranked-box { background: linear-gradient(90deg, rgba(245,197,66,0.12), transparent); border: 1px solid rgba(245,197,66,0.35); border-radius: 10px; padding: 8px 10px; }
+    .ranked-row { display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 0.85rem; text-transform: none; letter-spacing: 0; }
+    .ranked-row input { width: 18px; height: 18px; accent-color: #f5c542; }
+    .ranked-note { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; }
+    .ranked-note button { background: none; border: none; color: #f5c542; font-weight: 800; cursor: pointer; padding: 0; text-decoration: underline; font-size: inherit; }
     #confettiCv { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
 
     /* ===== Friends / leaderboard ===== */
@@ -472,6 +477,10 @@
             <option value="b">♚ Black</option>
           </select>
         </div>
+        <div class="control-group ranked-box" style="grid-column: 1 / -1">
+          <label class="ranked-row"><input type="checkbox" id="rankedToggle"> <span>🏆 <b>Ranked</b> — your rating changes · no hints or undo</span></label>
+          <div class="ranked-note" id="rankedNote"></div>
+        </div>
       </div>
 
       <div id="botVsBotSettings" style="display:none; flex-direction:column; gap:8px;">
@@ -557,7 +566,7 @@
         <button class="btn btn-primary" id="newGameBtn">＋ Start New Game</button>
         <button class="btn btn-secondary" id="undoBtn" title="Undo your last move (vs Bots only) — U">↩ Undo Move</button>
         <button class="btn btn-secondary" id="flipBtn" title="Flip board — F">⇅ Flip Board</button>
-        <button class="btn btn-secondary" id="hintBtn" title="Show a strong move (H). Makes a rated game unrated.">💡 Hint</button>
+        <button class="btn btn-secondary" id="hintBtn" title="Show a strong move (H). Not available in ranked games.">💡 Hint</button>
         <button class="btn btn-secondary" id="pgnBtn" title="Copy the game as PGN">📋 Copy PGN</button>
         <button class="btn btn-secondary" id="pauseBotBtn" style="display:none;">⏸ Pause Match</button>
         <button class="btn btn-danger" id="resignBtn">🏳️ Resign</button>
@@ -800,6 +809,7 @@
       let viewIndex = null;     // null = live board, otherwise reviewing an earlier position
       let hintMove = null;
       let pendingDaily = false;
+      let rankedStarting = false, rankedId = null, rankedMoves = [], rankedSeq = 0;
 
       // --- DOM ---
       const $ = id => document.getElementById(id);
@@ -1153,12 +1163,8 @@
         s.result = winnerColor === "w" ? "1-0" : winnerColor === "b" ? "0-1" : "1/2-1/2";
         stopClock();
         playSound("gameover");
-        if (settings.mode === "bot" && !settings.hintUsed) {
-          let score = 0.5;
-          if (winnerColor === settings.playerColor) score = 1;
-          else if (winnerColor) score = 0;
-          s.eloDelta = updateEloAfterBotGame(score);
-        } else s.eloDelta = null;
+        s.eloDelta = null; s.rankedPending = false;
+        if (settings.mode === "bot" && settings.ranked && rankedId) submitRanked(s, winnerColor, title);
         if (settings.mode !== "botvsbot" && !settings.customEditing) recordFinished(winnerColor, s);
       }
 
@@ -1290,7 +1296,7 @@
         return false;
       }
       function isUndoEligibleMode() {
-        return settings.mode === "bot" || (settings.mode === "custom" && !settings.customEditing && settings.customOpponent !== "local");
+        return (settings.mode === "bot" && !settings.ranked) || (settings.mode === "custom" && !settings.customEditing && settings.customOpponent !== "local");
       }
 
       function executeMove(move, isHumanMove) {
@@ -1301,6 +1307,7 @@
         next.moveHistory = [...prev.moveHistory, { san: formatSAN(prev, move, next), color: prev.turn }];
         next.positions = [...prev.positions, positionKey(next)];
         next.plies = [...prev.plies, { board: next.board.map(row => row.map(x => (x ? { ...x } : null))), lastMove: next.lastMove }];
+        if (settings.ranked && settings.mode === "bot") rankedMoves.push(sqToAlg(move.from.r, move.from.c) + sqToAlg(move.to.r, move.to.c) + (move.promotion || ""));
         viewIndex = null; hintMove = null;
         if (isHumanMove) {
           bump("moves");
@@ -1327,7 +1334,7 @@
       }
 
       function triggerBotTurn() {
-        if (state.gameOver || settings.customEditing) return;
+        if (state.gameOver || settings.customEditing || rankedStarting) return;
         if (settings.mode === "botvsbot" && botVsBotPaused) return;
         botThinking = true;
         updateStatusBanner(); renderPlayerBars(); updateUndoButton();
@@ -1448,9 +1455,45 @@
         settings.daily = pendingDaily; pendingDaily = false;
         state.positions = [positionKey(state)];
         fenInput.value = boardToFEN(state);
+        beginRankedIfWanted();
         renderAll();
-        startClock();
-        if (isBotTurnNow()) triggerBotTurn();
+        if (!rankedStarting) { startClock(); if (isBotTurnNow()) triggerBotTurn(); }
+      }
+
+      // Ranked games are opened and closed on the server, which replays the moves to verify the result.
+      function beginRankedIfWanted() {
+        settings.ranked = false; rankedMoves = []; rankedId = null; rankedStarting = false;
+        if (!(settings.mode === "bot" && account && $("rankedToggle").checked)) return;
+        settings.ranked = true; rankedStarting = true;
+        const seq = ++rankedSeq;
+        api(Object.assign({ op: "rankedStart", bot: settings.botLevel, side: settings.playerColor, tc: settings.timeControl }, authBody())).then(r => {
+          if (seq !== rankedSeq) return;
+          rankedStarting = false;
+          if (r.ok) {
+            rankedId = r.gameId;
+            if (r.forfeit) toast(`⚠️ Your unfinished ranked game counted as a loss (${r.forfeit.delta})`);
+            adoptServerStats(r.me);
+            toast("🏆 Ranked game — good luck!");
+          } else { settings.ranked = false; toast("Couldn't reach the ranked server — this game is casual"); }
+          renderAll();
+          if (!state.gameOver) { startClock(); if (isBotTurnNow()) triggerBotTurn(); }
+        });
+      }
+      async function submitRanked(s, winnerColor, title) {
+        const outcome = winnerColor === null ? "draw" : winnerColor === settings.playerColor ? "win" : "loss";
+        const how = title === "You Resigned" ? "resign" : title === "Time Out!" ? "timeout" : "over";
+        const id = rankedId; rankedId = null;
+        s.rankedPending = true;
+        const r = await api(Object.assign({ op: "rankedFinish", gameId: id, moves: rankedMoves, result: outcome, how }, authBody()));
+        s.rankedPending = false;
+        if (r.me) {
+          adoptServerStats(r.me);
+          if (typeof r.delta === "number") s.eloDelta = r.delta;
+          if (r.ok) toast(`🏆 Ranked ${r.outcome}: ${r.delta >= 0 ? "+" : ""}${r.delta} → ${r.me.elo}`);
+        }
+        if (!r.ok && !r.me) toast("⚠️ Couldn't verify the ranked result: " + (r.error || "server unreachable"));
+        else if (!r.ok) toast("⚠️ " + (r.error || "Ranked result rejected"));
+        renderAll(); updateSidebar();
       }
 
       // --- Interaction ---
@@ -1469,7 +1512,7 @@
           return;
         }
         if (viewIndex !== null) { viewIndex = null; renderBoard(); renderReviewControls(); return; }
-        if (state.gameOver || botThinking || pendingPromotionMove || isBotTurnNow()) return;
+        if (state.gameOver || botThinking || pendingPromotionMove || isBotTurnNow() || rankedStarting) return;
 
         const matching = legalMovesForSelected.filter(m => m.to.r === r && m.to.c === c);
         if (matching.length) {
@@ -1521,6 +1564,10 @@
             eloChangePill.textContent = `Rating: ${playerStats.elo} (${sign}${state.eloDelta})`;
             eloChangePill.className = "elo-change-pill " + (state.eloDelta >= 0 ? "gain" : "loss");
             eloChangePill.style.display = "inline-block";
+          } else if (state.rankedPending) {
+            eloChangePill.textContent = "🏆 Verifying ranked result…"; eloChangePill.className = "elo-change-pill"; eloChangePill.style.display = "inline-block";
+          } else if (settings.mode === "bot" && !settings.ranked) {
+            eloChangePill.textContent = "Casual game — rating unchanged"; eloChangePill.className = "elo-change-pill"; eloChangePill.style.display = "inline-block";
           } else eloChangePill.style.display = "none";
           gameOverModal.classList.add("show");
         }
@@ -1528,6 +1575,7 @@
 
       function renderHeaderStats() {
         $("headerElo").textContent = playerStats.elo;
+        try { $("headerElo").parentElement.title = account ? "Your ranked rating" : "Claim a username and play Ranked to change your rating"; } catch (e) {}
         renderStreakChip();
         $("headerRecord").textContent = `${playerStats.wins}W • ${playerStats.losses}L • ${playerStats.draws}D`;
       }
@@ -1684,7 +1732,7 @@
       function updateUndoButton() {
         if (!isUndoEligibleMode()) {
           undoBtn.disabled = true;
-          undoNote.textContent = settings.mode === "local" ? "Undo is disabled in Pass & Play mode."
+          undoNote.textContent = settings.ranked && settings.mode === "bot" ? "Undo is turned off in ranked games." : settings.mode === "local" ? "Undo is disabled in Pass & Play mode."
             : settings.mode === "botvsbot" ? "Undo is disabled in Bot vs Bot mode." : "Undo is enabled when playing against a Bot.";
         } else {
           undoBtn.disabled = state.snapshots.length === 0 || state.gameOver;
@@ -1771,10 +1819,10 @@
       const PIECE_SETS = [
         { id: "classic", name: "Classic",           pw: "#ffffff", pb: "#1b1b1b", ps: "#111111", pd: "#ececec" },
         { id: "cream",   name: "Cream & Espresso",  pw: "#fbf1d9", pb: "#4a2f1d", ps: "#2a190d", pd: "#e8d5b0", lock: { desc: "Finish 3 games",         test: s => s.finished >= 3 } },
-        { id: "ruby",    name: "Ruby & Sapphire",   pw: "#ff8a95", pb: "#4a78d4", ps: "#1b1030", pd: "#ffffff", lock: { desc: "Win a game",             test: s => s.wins >= 1 } },
+        { id: "ruby",    name: "Ruby & Sapphire",   pw: "#ff8a95", pb: "#4a78d4", ps: "#1b1030", pd: "#ffffff", lock: { desc: "Win a game",             test: s => ((s.st && s.st.gamesWon) || 0) >= 1 } },
         { id: "gold",    name: "Gold & Obsidian",   pw: "#f4d35e", pb: "#16161d", ps: "#3a2c00", pd: "#f4d35e", lock: { desc: "Reach a 5-day streak",   test: s => s.bestStreak >= 5 } },
         { id: "neon",    name: "Neon Duel",         pw: "#7dfcff", pb: "#ff4fd8", ps: "#08080f", pd: "#ffffff", lock: { desc: "Reach 900 rating",      test: s => peak(s) >= 900 } },
-        { id: "jade",    name: "Jade & Onyx",       pw: "#b8f2d0", pb: "#1f3d36", ps: "#0b1d19", pd: "#b8f2d0", lock: { desc: "Win 10 games",           test: s => s.wins >= 10 } },
+        { id: "jade",    name: "Jade & Onyx",       pw: "#b8f2d0", pb: "#1f3d36", ps: "#0b1d19", pd: "#b8f2d0", lock: { desc: "Win 10 games",           test: s => ((s.st && s.st.gamesWon) || 0) >= 10 } },
         { id: "ghost",   name: "Ghost",             pw: "#f5f7ff", pb: "#8a8fa3", ps: "#454a5e", pd: "#f5f7ff", lock: { desc: "Unlock 10 achievements",          test: s => (s.badges || []).length >= 10 } }
       ];
       const skinOpen = sk => !sk.lock || sk.lock.test(playerStats);
@@ -1839,7 +1887,7 @@
       [[1, "First Game", "♟️"], [10, "Regular", "🎮"], [25, "Dedicated", "📅"], [50, "Veteran", "🛡️"], [100, "Centurion", "💯"], [250, "Lifer", "🏛️"]]
         .forEach(([n, name, ic], i) => addAch("games" + n, "play", ic, name, `Finish ${n} game${n > 1 ? "s" : ""}`, n, s => s.finished || 0, 5 + i * 5));
       [[1, "First Win", "🏅"], [5, "Getting Good", "👍"], [10, "Double Digits", "🔟"], [25, "Winner", "🥈"], [50, "Champion", "🥇"], [100, "Legend", "🏆"]]
-        .forEach(([n, name, ic], i) => addAch("win" + n, "play", ic, name, `Win ${n} rated game${n > 1 ? "s" : ""}`, n, s => s.wins || 0, 10 + i * 10));
+        .forEach(([n, name, ic], i) => addAch("win" + n, "play", ic, name, `Win ${n} game${n > 1 ? "s" : ""} against bots`, n, cnt("gamesWon"), 10 + i * 10));
       [[3, "On Fire", "🔥"], [7, "Week Warrior", "🌋"], [14, "Fortnight", "⚡"], [30, "Unstoppable", "☄️"], [100, "Eternal Flame", "🌟"]]
         .forEach(([n, name, ic], i) => addAch("str" + n, "streak", ic, name, `Reach a ${n}-day streak`, n, s => s.bestStreak || 0, 10 + i * 15));
       [[1, "Daily Victor", "🎯"], [7, "Daily Habit", "📆"], [30, "Daily Master", "🗓️"]]
@@ -1848,7 +1896,7 @@
         .forEach(([n, name, ic], i) => addAch("rate" + n, "rating", ic, name, `Reach ${n} rating`, n, s => peak(s), 10 + i * 10));
       [[3, "Bot Basher", "🤖"], [6, "Bot Crusher", "🦾"], [10, "Bot Conqueror", "🌍"]]
         .forEach(([n, name, ic], i) => addAch("bots" + n, "bots", ic, name, `Beat ${n} different bots`, n, s => Object.keys(s.beat || {}).length, 15 + i * 15));
-      Object.entries(BOT_PROFILES).forEach(([key, b]) => addAch("beat_" + key, "bots", b.avatar, "Beat " + b.name, `Win a rated game against ${b.name} (${b.rating})`, 1, s => (s.beat && s.beat[key] ? 1 : 0), Math.max(5, Math.round(b.rating / 50))));
+      Object.entries(BOT_PROFILES).forEach(([key, b]) => addAch("beat_" + key, "bots", b.avatar, "Beat " + b.name, `Win a game against ${b.name} (${b.rating})`, 1, s => (s.beat && s.beat[key] ? 1 : 0), Math.max(5, Math.round(b.rating / 50))));
       addAch("castle1", "skill", "🏰", "Castled", "Castle for the first time", 1, cnt("castles"), 5);
       addAch("castle10", "skill", "🏯", "Safe King", "Castle 10 times", 10, cnt("castles"), 10);
       addAch("promo1", "skill", "👸", "Promotion", "Promote a pawn", 1, cnt("promos"), 10);
@@ -1869,6 +1917,9 @@
       addAch("export1", "special", "💾", "Backed Up", "Export a save code", 1, cnt("exported"), 5);
       addAch("google1", "special", "🔑", "Signed In", "Sign in with Google", 1, cnt("signedIn"), 10);
       addAch("name1", "special", "🏷️", "Name Tag", "Claim a unique username", 1, cnt("username"), 10);
+      addAch("rank1", "rating", "🏁", "Ranked Debut", "Finish a ranked game", 1, s => s.games || 0, 10);
+      addAch("rankwin1", "rating", "🥇", "Ranked Win", "Win a ranked game", 1, s => s.wins || 0, 15);
+      addAch("rankwin10", "rating", "🏅", "Ranked Climber", "Win 10 ranked games", 10, s => s.wins || 0, 30);
       addAch("friend1", "special", "🤝", "Made a Friend", "Add your first friend", 1, cnt("friend"), 10);
       addAch("skins8", "special", "🎨", "Collector", "Unlock 8 skins", 8, () => skinsUnlocked(), 20);
       addAch("skinsAll", "special", "🖼️", "Completionist", "Unlock every skin", BOARD_SKINS.length + PIECE_SETS.length, () => skinsUnlocked(), 40);
@@ -1906,6 +1957,7 @@
           s.beat = Object.assign({}, s.beat, { [settings.botLevel]: true });
           if (settings.daily && s.dailyDone !== today) { s.dailyDone = today; s.dailyWins = (s.dailyWins || 0) + 1; toast("🎯 Daily challenge complete!"); }
         }
+        if (human && winnerColor === human && settings.mode === "bot") bump("gamesWon");
         if (human && winnerColor === human && settings.mode === "bot" && !settings.hintUsed) {
           confetti();
           const plyN = g ? g.moveHistory.length : 0;
@@ -1954,7 +2006,7 @@
       // ===== Hint, eval bar, review, PGN =====
       function doHint() {
         if (state.gameOver || settings.customEditing || settings.mode === "botvsbot" || isBotTurnNow() || botThinking || viewIndex !== null) return;
-        if (settings.mode === "bot" && !settings.hintUsed && !confirm("Using a hint makes this game unrated (no rating change). Continue?")) return;
+        if (settings.ranked && settings.mode === "bot") { toast("Hints are turned off in ranked games"); return; }
         statusBanner.textContent = "💡 Finding a strong move...";
         setTimeout(() => {
           const mv = chooseBotMove(state, "magnus");
@@ -1981,7 +2033,7 @@
         $("revLabel").textContent = viewIndex === null ? (n === 0 ? "Live position" : `Live — move ${n}`) : `Reviewing move ${cur} of ${n}`;
         $("revFirst").disabled = $("revPrev").disabled = cur === 0;
         $("revNext").disabled = $("revLast").disabled = viewIndex === null;
-        $("hintBtn").disabled = state.gameOver || settings.customEditing || settings.mode === "botvsbot" || isBotTurnNow() || botThinking;
+        $("hintBtn").disabled = state.gameOver || settings.customEditing || settings.mode === "botvsbot" || isBotTurnNow() || botThinking || (settings.ranked && settings.mode === "bot");
         $("pgnBtn").disabled = state.moveHistory.length === 0;
       }
       function goView(i) {
@@ -2084,7 +2136,7 @@
             <div class="stat-box"><b>${s.bestStreak || 0}</b><small>Best streak</small></div>
             <div class="stat-box"><b>${s.dailyWins || 0}</b><small>Daily wins</small></div>
           </div>
-          <p class="note">New players start at 400. Your first 20 rated games move your rating faster. Games where you use a hint are unrated.</p>
+          <p class="note">Everyone starts at 400. Your rating only changes in 🏆 Ranked games vs bots, which need a username and are verified by the server. Your first 20 ranked games move it faster. Casual games never change your rating.</p>
           <h4>Last 14 days</h4><div class="cal">${cal}</div>
           <h4>Avatar</h4><div class="av-grid">${avs}</div>
           <h4>Achievements</h4>
@@ -2148,6 +2200,8 @@
       let achCat = "all";
       const ACH_CATS = [["all", "All"], ["play", "Playing"], ["streak", "Streaks"], ["rating", "Rating"], ["bots", "Bots"], ["skill", "Skill"], ["special", "Special"]];
       const levelOf = pts => 1 + Math.floor(pts / 40);
+      const TIERS = [[2000, "Grandmaster", "👑"], [1700, "Master", "🏆"], [1400, "Expert", "💎"], [1100, "Skilled", "🥇"], [800, "Challenger", "🥈"], [500, "Apprentice", "🥉"], [0, "Rookie", "🌱"]];
+      const tierOf = elo => { const t = TIERS.find(x => elo >= x[0]); return { name: t[1], icon: t[2] }; };
       function achStats() {
         const have = new Set(playerStats.badges || []);
         let pts = 0, n = 0;
@@ -2162,7 +2216,9 @@
         const fc = $("sbFriendCount"), pend = (social.incoming || []).length;
         fc.style.display = pend ? "" : "none"; fc.textContent = pend; fc.classList.add("alert");
         $("sbAvatar").textContent = playerStats.avatar || "😎";
-        $("sbMeta").textContent = `Lv ${levelOf(a.pts)} · ${playerStats.elo} · 🔥 ${effStreak()}`;
+        const tr = tierOf(playerStats.elo);
+        $("sbMeta").textContent = `${tr.icon} ${tr.name} · ${playerStats.elo} · Lv ${levelOf(a.pts)}`;
+        try { updateRankedUI(); } catch (e) {}
         updateAuthUI();
       }
       function showView(v) {
@@ -2223,7 +2279,32 @@
       const myPublic = () => ({ elo: playerStats.elo, avatar: playerStats.avatar, ach: achStats().n, streak: effStreak(), wins: playerStats.wins, games: playerStats.finished });
       let socialTimer = null;
       function socialSyncSoon() { if (!account) return; clearTimeout(socialTimer); socialTimer = setTimeout(socialSync, 1500); }
+      // Rating, record and peak always come from the server for signed-in players
+      function adoptServerStats(m) {
+        if (!m) return;
+        const s = playerStats;
+        if (s.elo === m.elo && s.peak === m.peak && s.wins === m.wins && s.losses === m.losses && s.draws === m.draws && s.games === m.games) return;
+        s.elo = m.elo; s.peak = Math.max(m.peak || 0, m.elo); s.wins = m.wins; s.losses = m.losses; s.draws = m.draws; s.games = m.games;
+        try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {}
+        checkBadges(); renderHeaderStats(); updateSidebar();
+        populateSkinSelects(); applyTheme(prefs.theme); applyPieces(prefs.pieces);
+      }
+      function updateRankedUI() {
+        const t = $("rankedToggle"), n = $("rankedNote");
+        if (!t) return;
+        if (account) {
+          t.disabled = false;
+          if (!t.dataset.init) { t.checked = prefs.ranked !== false; t.dataset.init = "1"; }
+          n.textContent = t.checked ? "Rating changes are verified by the server. Leaving a ranked game unfinished counts as a loss." : "Casual: hints and undo allowed, rating stays the same.";
+        } else {
+          t.checked = false; t.disabled = true;
+          n.innerHTML = `Ranked needs a username. <button type="button" id="rankedGo">Claim one (free)</button>`;
+        }
+      }
+      $("rankedToggle").addEventListener("change", e => { prefs.ranked = e.target.checked; savePrefs(); updateRankedUI(); });
+      $("vsBotSettings").addEventListener("click", e => { if (e.target.id === "rankedGo") showView("friends"); });
       function applySocial(r) {
+        if (r.me) adoptServerStats(r.me);
         social.friends = r.friends || []; social.incoming = r.incoming || []; social.outgoing = r.outgoing || []; social.err = "";
         if (social.friends.length && !(playerStats.st && playerStats.st.friend)) bump("friend");
       }
