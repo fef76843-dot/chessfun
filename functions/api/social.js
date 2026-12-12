@@ -133,10 +133,10 @@ export async function onRequestPost({ request, env }) {
     if (!g || g.closed || g.id !== String(b.gameId || "")) return J({ error: "no open ranked game" }, 409);
     const rep = replay(b.moves);
     if (!rep.ok) {
-      // an impossible game is treated as a forfeit
-      const delta = settle(me, g, "loss");
-      g.closed = true; await saveGame(g); await save(me); await updateBoard(me);
-      return J({ error: "game rejected: " + rep.error, outcome: "loss", delta, me: pub(me) }, 400);
+      // The board only lets players make legal moves, so this can't happen in real play.
+      // The game is voided: no rating change either way.
+      g.closed = true; await saveGame(g);
+      return J({ error: "Game voided — invalid moves, rating unchanged", voided: true, me: pub(me) }, 400);
     }
     const how = String(b.how || ""), claimed = String(b.result || "");
     const elapsed = Date.now() - g.t0, plies = rep.plies;
