@@ -119,6 +119,11 @@
     .piece { position: relative; z-index: 2; width: 82%; height: 82%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
     .piece.pop { animation: pop 0.14s ease-out; }
     @keyframes pop { from { transform: scale(0.8); } to { transform: scale(1); } }
+    #chessboard { touch-action: none; user-select: none; -webkit-user-select: none; }
+    .square { cursor: pointer; }
+    .piece.dragging { opacity: 0.3; }
+    .drag-ghost { position: fixed; z-index: 3000; pointer-events: none; transform: translate(-50%, -50%) scale(1.05); filter: drop-shadow(0 8px 10px rgba(0,0,0,0.45)); cursor: grabbing; }
+    .drag-ghost svg { width: 100%; height: 100%; }
     .piece svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
     .hint-dot { position: relative; z-index: 3; width: 30%; height: 30%; border-radius: 50%; background: rgba(0, 0, 0, 0.22); pointer-events: none; }
     .hint-ring { position: absolute; inset: 6%; z-index: 3; border-radius: 50%; border: 4px solid rgba(0, 0, 0, 0.24); pointer-events: none; }
@@ -1339,7 +1344,10 @@
         botThinking = true;
         updateStatusBanner(); renderPlayerBars(); updateUndoButton();
 
-        const delay = settings.mode === "botvsbot" ? settings.watchSpeed : 380;
+        // Bots "think" like a person would, so their clock runs too (shorter on fast time controls)
+        const tc = settings.timeControl;
+        const base = tc === 0 ? 900 : tc <= 60 ? 400 : tc <= 180 ? 800 : 1200;
+        const delay = settings.mode === "botvsbot" ? settings.watchSpeed : Math.round(base * (0.6 + Math.random() * 1.6));
         clearTimeout(botTimer);
         botTimer = setTimeout(() => {
           botThinking = false;
@@ -1545,6 +1553,66 @@
         } else { selectedSq = null; legalMovesForSelected = []; }
         renderBoard();
       }
+
+      // --- Drag & drop (click-to-move still works) ---
+      (function setupDrag() {
+        let cand = null, ghost = null, dragging = false, suppressUntil = 0;
+        const sqOf = el => {
+          const s = el && el.closest && el.closest(".square");
+          const a = s && s.getAttribute("aria-label");
+          return a ? { r: 8 - Number(a[1]), c: a.charCodeAt(0) - 97, el: s } : null;
+        };
+        const canDrag = () => !(settings.customEditing || state.gameOver || botThinking || pendingPromotionMove || isBotTurnNow() || rankedStarting || viewIndex !== null);
+        const moveGhost = e => { if (ghost) { ghost.style.left = e.clientX + "px"; ghost.style.top = e.clientY + "px"; } };
+        const cleanup = () => {
+          if (ghost) ghost.remove();
+          ghost = null; dragging = false; cand = null;
+          document.querySelectorAll(".square .piece.dragging").forEach(p => p.classList.remove("dragging"));
+        };
+        boardEl.addEventListener("pointerdown", e => {
+          if (e.button !== 0 || !canDrag()) return;
+          const s = sqOf(e.target);
+          if (!s) return;
+          const p = state.board[s.r][s.c];
+          if (!p || p.color !== state.turn) return;
+          cand = { r: s.r, c: s.c, x: e.clientX, y: e.clientY, id: e.pointerId };
+        });
+        window.addEventListener("pointermove", e => {
+          if (!cand || e.pointerId !== cand.id) return;
+          if (!dragging) {
+            if (Math.hypot(e.clientX - cand.x, e.clientY - cand.y) < 6) return;
+            dragging = true;
+            if (!(selectedSq && selectedSq.r === cand.r && selectedSq.c === cand.c)) onSquareClick(cand.r, cand.c);
+            const sq = boardEl.querySelector(`[aria-label="${sqToAlg(cand.r, cand.c)}"]`);
+            const pc = sq && sq.querySelector(".piece");
+            if (!pc) { cleanup(); return; }
+            pc.classList.add("dragging");
+            const w = sq.getBoundingClientRect().width * 1.15;
+            ghost = document.createElement("div");
+            ghost.className = "drag-ghost";
+            ghost.style.width = ghost.style.height = w + "px";
+            ghost.innerHTML = pc.innerHTML;
+            document.body.appendChild(ghost);
+          }
+          e.preventDefault();
+          moveGhost(e);
+        }, { passive: false });
+        const finish = e => {
+          if (!cand || e.pointerId !== cand.id) return;
+          if (dragging) {
+            suppressUntil = Date.now() + 80;
+            const from = cand;
+            const t = sqOf(document.elementFromPoint(e.clientX, e.clientY));
+            cleanup();
+            if (t && !(t.r === from.r && t.c === from.c)) onSquareClick(t.r, t.c);
+            else renderBoard();
+          } else cand = null;
+        };
+        window.addEventListener("pointerup", finish);
+        window.addEventListener("pointercancel", e => { if (cand && e.pointerId === cand.id) { cleanup(); renderBoard(); } });
+        boardEl.addEventListener("click", e => { if (Date.now() < suppressUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+        boardEl.addEventListener("dragstart", e => e.preventDefault());
+      })();
 
       function openPromotionModal(promoMoves) {
         pendingPromotionMove = promoMoves;
