@@ -228,10 +228,76 @@
     .toast-host { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 200; }
     .toast { background: var(--bg-card); border: 1px solid var(--accent); color: var(--text-main); padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); transition: opacity 0.4s, transform 0.4s; }
     .toast.out { opacity: 0; transform: translateY(8px); }
+
+    /* ---- Sidebar layout ---- */
+    .shell { display: flex; width: 100%; min-height: 100vh; align-items: stretch; }
+    .sidebar { width: 230px; flex: 0 0 230px; position: sticky; top: 0; height: 100vh; background: var(--bg-panel); border-right: 1px solid var(--border); padding: 14px 10px; display: flex; flex-direction: column; gap: 4px; z-index: 40; overflow-y: auto; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; padding: 4px 8px 14px; }
+    .sb-brand .logo-icon { background: var(--accent); color: #fff; width: 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 3px 0 #5d8734; }
+    .sb-brand .dotdev { color: var(--accent); }
+    .sb-item { display: flex; align-items: center; gap: 10px; width: 100%; background: transparent; border: none; color: var(--text-muted); font-size: 0.92rem; font-weight: 700; padding: 10px 12px; border-radius: 8px; cursor: pointer; text-align: left; }
+    .sb-item:hover { background: var(--bg-card); color: var(--text-main); }
+    .sb-item.active { background: var(--bg-card); color: var(--text-main); box-shadow: inset 3px 0 0 var(--accent); }
+    .sb-item .ico { font-size: 1.1rem; width: 22px; text-align: center; }
+    .sb-item em { margin-left: auto; font-style: normal; font-size: 0.72rem; background: var(--bg-dark); padding: 2px 7px; border-radius: 10px; color: var(--accent); }
+    .sb-spacer { flex: 1; min-height: 12px; }
+    .sb-user { display: flex; gap: 10px; align-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+    .sb-user .av { font-size: 1.5rem; }
+    .sb-user b { display: block; font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 140px; }
+    .sb-user small { color: var(--text-muted); font-size: 0.72rem; }
+    .sb-note { font-size: 0.7rem; color: var(--text-muted); padding: 0 4px; word-break: break-all; }
+    .content { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    #playView { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    @media (min-width: 901px) { header .brand { display: none; } header { justify-content: flex-end; } }
+    @media (max-width: 900px) {
+      .shell { flex-direction: column; }
+      .sidebar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; height: 60px; flex: none; flex-direction: row; align-items: center; justify-content: space-around; padding: 6px 8px; border-right: none; border-top: 1px solid var(--border); overflow: visible; }
+      .sb-brand, .sb-user, .sb-note, .sb-spacer, #gBtnHost, #sbSignOut { display: none !important; }
+      .sb-item { flex-direction: column; gap: 2px; font-size: 0.62rem; padding: 4px 8px; width: auto; text-align: center; }
+      .sb-item em { display: none; }
+      .content { padding-bottom: 72px; }
+    }
+
+    /* ---- Achievements page ---- */
+    .ach-view { width: 100%; max-width: 1100px; padding: 20px 16px 40px; }
+    .ach-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .ach-head h1 { font-size: 1.6rem; }
+    .ach-summary { flex: 1; min-width: 260px; max-width: 560px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; }
+    .ach-summary .bar { height: 10px; background: var(--bg-dark); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+    .ach-summary .bar i { display: block; height: 100%; background: linear-gradient(90deg, #81b64c, #b5e07a); }
+    .ach-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .ach-tab { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 18px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .ach-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+    .ach-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: grid; grid-template-columns: 44px 1fr; gap: 4px 10px; align-items: center; opacity: 0.8; }
+    .ach-card.got { opacity: 1; border-color: var(--accent); background: linear-gradient(135deg, rgba(129, 182, 76, 0.16), var(--bg-panel)); }
+    .ach-card .ico { font-size: 1.8rem; grid-row: span 3; text-align: center; filter: grayscale(1); }
+    .ach-card.got .ico { filter: none; }
+    .ach-card .nm { font-weight: 800; font-size: 0.92rem; display: flex; justify-content: space-between; gap: 6px; }
+    .ach-card .pts { font-size: 0.7rem; color: var(--accent); }
+    .ach-card .ds { font-size: 0.75rem; color: var(--text-muted); }
+    .ach-card .pb { height: 6px; background: var(--bg-dark); border-radius: 4px; overflow: hidden; margin-bottom: 3px; }
+    .ach-card .pb i { display: block; height: 100%; background: var(--accent); }
+    .ach-card .pt { font-size: 0.68rem; color: var(--text-muted); }
   </style>
 </head>
 <body>
 
+  <div class="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sb-brand"><span class="logo-icon">♞</span><span>ChessFun<span class="dotdev">.dev</span></span></div>
+    <button class="sb-item active" data-view="play"><span class="ico">♟️</span><span>Play</span></button>
+    <button class="sb-item" id="sbDaily"><span class="ico">🎯</span><span>Daily Challenge</span></button>
+    <button class="sb-item" data-view="ach"><span class="ico">🏆</span><span>Achievements</span><em id="sbAchCount">0/0</em></button>
+    <button class="sb-item" id="sbProfile"><span class="ico">👤</span><span>Profile</span></button>
+    <div class="sb-spacer"></div>
+    <div class="sb-user"><span class="av" id="sbAvatar">😎</span><div><b id="sbName">Guest</b><small id="sbMeta">Lv 1</small></div></div>
+    <div id="gBtnHost"></div>
+    <div class="sb-note" id="sbAuthNote"></div>
+    <button class="sb-item" id="sbSignOut" style="display:none"><span class="ico">↪</span><span>Sign out</span></button>
+  </nav>
+  <div class="content">
+  <div id="playView">
   <header>
     <div class="brand">
       <span class="logo-icon">♞</span>
@@ -437,6 +503,17 @@
     </aside>
   </main>
 
+  <footer>ChessFun — free chess, no sign-up needed. Progress is saved in this browser.</footer>
+  </div><!-- /playView -->
+
+  <section class="ach-view" id="achView" style="display:none">
+    <div class="ach-head"><h1>🏆 Achievements</h1><div class="ach-summary" id="achSummary"></div></div>
+    <div class="ach-tabs" id="achTabs"></div>
+    <div class="ach-grid" id="achGrid"></div>
+  </section>
+  </div><!-- /content -->
+  </div><!-- /shell -->
+
   <div class="dlg-overlay" id="profileDlg" role="dialog" aria-modal="true" aria-label="Profile">
     <div class="dlg">
       <div class="dlg-head"><h2>Your Profile</h2><button class="mini-btn" id="pfClose" aria-label="Close">✕</button></div>
@@ -444,8 +521,6 @@
     </div>
   </div>
   <div class="toast-host" id="toastHost" aria-live="polite"></div>
-
-  <footer>ChessFun — free chess, no sign-up. Your rating is saved in this browser.</footer>
 
   <script>
     (function () {
@@ -509,7 +584,7 @@
             const opt = document.createElement("option");
             opt.value = key;
             opt.textContent = `${b.avatar} ${b.name} (${b.rating})`;
-            if (idx === 0 && key === "mateo") opt.selected = true;
+            if (idx === 0 && key === "elena") opt.selected = true;
             if (idx === 1 && key === "nadia") opt.selected = true;
             if (idx === 2 && key === "mateo") opt.selected = true;
             sel.appendChild(opt);
@@ -532,8 +607,8 @@
       const prefsKey = () => "chessfun_prefs_v2:" + currentProfile;
 
       function defaultStats() {
-        return { elo: 1200, peak: 1200, wins: 0, losses: 0, draws: 0, games: 0, finished: 0, streak: 0, bestStreak: 0,
-                 lastDay: null, days: [], badges: [], beat: {}, dailyWins: 0, dailyDone: null, avatar: "😎" };
+        return { elo: 400, peak: 400, wins: 0, losses: 0, draws: 0, games: 0, finished: 0, streak: 0, bestStreak: 0,
+                 lastDay: null, days: [], badges: [], beat: {}, dailyWins: 0, dailyDone: null, avatar: "😎", st: {}, email: "", display: "" };
       }
       function sanitizeStats(p) {
         const d = defaultStats();
@@ -548,7 +623,10 @@
           days: Array.isArray(p.days) ? p.days.filter(x => typeof x === "string" && dateRe.test(x)).slice(-60) : [],
           badges: Array.isArray(p.badges) ? p.badges.filter(x => typeof x === "string" && x.length < 30) : [],
           beat: p.beat && typeof p.beat === "object" ? Object.fromEntries(Object.keys(p.beat).filter(k => BOT_PROFILES[k]).map(k => [k, true])) : {},
-          avatar: typeof p.avatar === "string" && p.avatar.length <= 8 ? p.avatar : "😎"
+          avatar: typeof p.avatar === "string" && p.avatar.length <= 8 ? p.avatar : "😎",
+          st: p.st && typeof p.st === "object" ? Object.fromEntries(Object.entries(p.st).filter(([k, v]) => /^[a-zA-Z]{1,20}$/.test(k) && Number.isFinite(Number(v))).map(([k, v]) => [k, Math.max(0, Math.min(1e9, Math.round(Number(v))))])) : {},
+          email: typeof p.email === "string" ? p.email.slice(0, 100) : "",
+          display: typeof p.display === "string" ? p.display.slice(0, 40) : ""
         };
       }
       let playerStats = loadPlayerStats();
@@ -559,12 +637,12 @@
           const raw = localStorage.getItem(statsKey());
           if (raw) {
             const p = JSON.parse(raw);
-            if (p && typeof p.elo === "number") return sanitizeStats(p);
+            if (p && typeof p.elo === "number") { const q = sanitizeStats(p); if (q.games === 0 && q.elo === 1200) { q.elo = 400; q.peak = 400; } return q; }
           }
         } catch (e) {}
         return defaultStats();
       }
-      function savePlayerStats() { try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {} }
+      function savePlayerStats() { try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {} if (typeof syncUp === "function") syncUp(); }
       function loadPrefs() {
         try { const raw = localStorage.getItem(prefsKey()); if (raw) return Object.assign({ theme: "green", pieces: "classic", sound: true }, JSON.parse(raw)); } catch (e) {}
         return { theme: "green", pieces: "classic", sound: true };
@@ -1009,7 +1087,7 @@
           else if (winnerColor) score = 0;
           s.eloDelta = updateEloAfterBotGame(score);
         } else s.eloDelta = null;
-        if (settings.mode !== "botvsbot" && !settings.customEditing) recordFinished(winnerColor);
+        if (settings.mode !== "botvsbot" && !settings.customEditing) recordFinished(winnerColor, s);
       }
 
       function evaluateGameStatus(s) {
@@ -1152,6 +1230,14 @@
         next.positions = [...prev.positions, positionKey(next)];
         next.plies = [...prev.plies, { board: next.board.map(row => row.map(x => (x ? { ...x } : null))), lastMove: next.lastMove }];
         viewIndex = null; hintMove = null;
+        if (isHumanMove) {
+          bump("moves");
+          if (move.capture) bump("captures");
+          if (move.castle) bump("castles");
+          if (move.promotion) bump("promos");
+          if (move.enPassant) bump("ep");
+          if (isInCheck(next.board, next.turn) && getLegalMoves(next, next.turn).length === 0) bump("mates");
+        }
         evaluateGameStatus(next);
 
         state = next;
@@ -1606,8 +1692,8 @@
         { id: "coral",    name: "Coral Reef",       light: "#ffe8d6", dark: "#e07a5f", lock: { desc: "Finish 5 rated games",   test: s => s.games >= 5 } },
         { id: "marble",   name: "Marble",           light: "#e9e9ec", dark: "#8d8f9a", lock: { desc: "Win 3 games",           test: s => s.wins >= 3 } },
         { id: "midnight", name: "Midnight",         light: "#9aa5c0", dark: "#2f3a5a", lock: { desc: "Reach a 3-day streak",  test: s => s.bestStreak >= 3 } },
-        { id: "candy",    name: "Candy",            light: "#ffe3f1", dark: "#f06fb0", lock: { desc: "Reach 1300 rating",     test: s => peak(s) >= 1300 } },
-        { id: "gold",     name: "Golden Hour",      light: "#f6e7b4", dark: "#c9a227", lock: { desc: "Reach 1600 rating",     test: s => peak(s) >= 1600 } },
+        { id: "candy",    name: "Candy",            light: "#ffe3f1", dark: "#f06fb0", lock: { desc: "Reach 700 rating",     test: s => peak(s) >= 700 } },
+        { id: "gold",     name: "Golden Hour",      light: "#f6e7b4", dark: "#c9a227", lock: { desc: "Reach 1200 rating",     test: s => peak(s) >= 1200 } },
         { id: "neon",     name: "Neon Night",       light: "#2b2f45", dark: "#12141f", lock: { desc: "Reach a 7-day streak",  test: s => s.bestStreak >= 7 } }
       ];
       const PIECE_SETS = [
@@ -1615,9 +1701,9 @@
         { id: "cream",   name: "Cream & Espresso",  pw: "#fbf1d9", pb: "#4a2f1d", ps: "#2a190d", pd: "#e8d5b0", lock: { desc: "Finish 3 games",         test: s => s.finished >= 3 } },
         { id: "ruby",    name: "Ruby & Sapphire",   pw: "#ff8a95", pb: "#4a78d4", ps: "#1b1030", pd: "#ffffff", lock: { desc: "Win a game",             test: s => s.wins >= 1 } },
         { id: "gold",    name: "Gold & Obsidian",   pw: "#f4d35e", pb: "#16161d", ps: "#3a2c00", pd: "#f4d35e", lock: { desc: "Reach a 5-day streak",   test: s => s.bestStreak >= 5 } },
-        { id: "neon",    name: "Neon Duel",         pw: "#7dfcff", pb: "#ff4fd8", ps: "#08080f", pd: "#ffffff", lock: { desc: "Reach 1400 rating",      test: s => peak(s) >= 1400 } },
+        { id: "neon",    name: "Neon Duel",         pw: "#7dfcff", pb: "#ff4fd8", ps: "#08080f", pd: "#ffffff", lock: { desc: "Reach 900 rating",      test: s => peak(s) >= 900 } },
         { id: "jade",    name: "Jade & Onyx",       pw: "#b8f2d0", pb: "#1f3d36", ps: "#0b1d19", pd: "#b8f2d0", lock: { desc: "Win 10 games",           test: s => s.wins >= 10 } },
-        { id: "ghost",   name: "Ghost",             pw: "#f5f7ff", pb: "#8a8fa3", ps: "#454a5e", pd: "#f5f7ff", lock: { desc: "Earn 6 badges",          test: s => (s.badges || []).length >= 6 } }
+        { id: "ghost",   name: "Ghost",             pw: "#f5f7ff", pb: "#8a8fa3", ps: "#454a5e", pd: "#f5f7ff", lock: { desc: "Unlock 10 achievements",          test: s => (s.badges || []).length >= 10 } }
       ];
       const skinOpen = sk => !sk.lock || sk.lock.test(playerStats);
       const unlockedNames = () => [...BOARD_SKINS.filter(skinOpen).map(s => "Board: " + s.name), ...PIECE_SETS.filter(skinOpen).map(s => "Pieces: " + s.name)];
@@ -1672,27 +1758,64 @@
         if (!s.lastDay) return 0;
         return dayDiff(s.lastDay, TODAY()) <= 1 ? s.streak : 0;
       }
-      const BADGES = [
-        { id: "first",  icon: "♟️", name: "First Game",      desc: "Finish a game",                 test: s => s.finished >= 1 },
-        { id: "win1",   icon: "🏅", name: "First Win",       desc: "Win a rated game",              test: s => s.wins >= 1 },
-        { id: "win10",  icon: "🥇", name: "Ten Wins",        desc: "Win 10 rated games",            test: s => s.wins >= 10 },
-        { id: "str3",   icon: "🔥", name: "On Fire",         desc: "3-day streak",                  test: s => s.bestStreak >= 3 },
-        { id: "str7",   icon: "🌋", name: "Week Warrior",    desc: "7-day streak",                  test: s => s.bestStreak >= 7 },
-        { id: "str30",  icon: "☄️", name: "Unstoppable",     desc: "30-day streak",                 test: s => s.bestStreak >= 30 },
-        { id: "r1400",  icon: "📈", name: "Club Player",     desc: "Reach 1400 rating",             test: s => peak(s) >= 1400 },
-        { id: "r1800",  icon: "🚀", name: "Expert",          desc: "Reach 1800 rating",             test: s => peak(s) >= 1800 },
-        { id: "daily1", icon: "🎯", name: "Daily Victor",    desc: "Win a daily challenge",         test: s => s.dailyWins >= 1 },
-        { id: "gm",     icon: "👑", name: "Giant Slayer",    desc: "Beat Grandmaster X",            test: s => !!(s.beat && s.beat.magnus) }
-      ];
       const AVATARS = ["😎", "🦊", "🐼", "🐯", "🦄", "🐲", "🤖", "👽", "🦉", "🐙", "🧙", "🥷"];
 
+      const skinsUnlocked = () => BOARD_SKINS.filter(skinOpen).length + PIECE_SETS.filter(skinOpen).length;
+      const ACHIEVEMENTS = [];
+      const addAch = (id, cat, icon, name, desc, target, get, pts) => ACHIEVEMENTS.push({ id, cat, icon, name, desc, target, get, pts, test: s => get(s) >= target });
+      const cnt = k => s => (s.st && s.st[k]) || 0;
+      [[1, "First Game", "♟️"], [10, "Regular", "🎮"], [25, "Dedicated", "📅"], [50, "Veteran", "🛡️"], [100, "Centurion", "💯"], [250, "Lifer", "🏛️"]]
+        .forEach(([n, name, ic], i) => addAch("games" + n, "play", ic, name, `Finish ${n} game${n > 1 ? "s" : ""}`, n, s => s.finished || 0, 5 + i * 5));
+      [[1, "First Win", "🏅"], [5, "Getting Good", "👍"], [10, "Double Digits", "🔟"], [25, "Winner", "🥈"], [50, "Champion", "🥇"], [100, "Legend", "🏆"]]
+        .forEach(([n, name, ic], i) => addAch("win" + n, "play", ic, name, `Win ${n} rated game${n > 1 ? "s" : ""}`, n, s => s.wins || 0, 10 + i * 10));
+      [[3, "On Fire", "🔥"], [7, "Week Warrior", "🌋"], [14, "Fortnight", "⚡"], [30, "Unstoppable", "☄️"], [100, "Eternal Flame", "🌟"]]
+        .forEach(([n, name, ic], i) => addAch("str" + n, "streak", ic, name, `Reach a ${n}-day streak`, n, s => s.bestStreak || 0, 10 + i * 15));
+      [[1, "Daily Victor", "🎯"], [7, "Daily Habit", "📆"], [30, "Daily Master", "🗓️"]]
+        .forEach(([n, name, ic], i) => addAch("daily" + n, "streak", ic, name, `Win ${n} daily challenge${n > 1 ? "s" : ""}`, n, s => s.dailyWins || 0, 10 + i * 20));
+      [[600, "Rising", "🌱"], [800, "Climber", "🧗"], [1000, "Four Digits", "🔢"], [1200, "Club Player", "♞"], [1500, "Strong Player", "💪"], [1800, "Expert", "🚀"], [2000, "Master Class", "👑"]]
+        .forEach(([n, name, ic], i) => addAch("rate" + n, "rating", ic, name, `Reach ${n} rating`, n, s => peak(s), 10 + i * 10));
+      [[3, "Bot Basher", "🤖"], [6, "Bot Crusher", "🦾"], [10, "Bot Conqueror", "🌍"]]
+        .forEach(([n, name, ic], i) => addAch("bots" + n, "bots", ic, name, `Beat ${n} different bots`, n, s => Object.keys(s.beat || {}).length, 15 + i * 15));
+      Object.entries(BOT_PROFILES).forEach(([key, b]) => addAch("beat_" + key, "bots", b.avatar, "Beat " + b.name, `Win a rated game against ${b.name} (${b.rating})`, 1, s => (s.beat && s.beat[key] ? 1 : 0), Math.max(5, Math.round(b.rating / 50))));
+      addAch("castle1", "skill", "🏰", "Castled", "Castle for the first time", 1, cnt("castles"), 5);
+      addAch("castle10", "skill", "🏯", "Safe King", "Castle 10 times", 10, cnt("castles"), 10);
+      addAch("promo1", "skill", "👸", "Promotion", "Promote a pawn", 1, cnt("promos"), 10);
+      addAch("promo5", "skill", "🌟", "Pawn Factory", "Promote 5 pawns", 5, cnt("promos"), 20);
+      addAch("ep1", "skill", "👻", "En Passant", "Capture en passant", 1, cnt("ep"), 15);
+      addAch("cap50", "skill", "⚔️", "Hunter", "Capture 50 pieces", 50, cnt("captures"), 10);
+      addAch("cap500", "skill", "☠️", "Warlord", "Capture 500 pieces", 500, cnt("captures"), 30);
+      addAch("mate1", "skill", "🎯", "Checkmate!", "Deliver checkmate", 1, cnt("mates"), 10);
+      addAch("mate10", "skill", "🗡️", "Closer", "Deliver 10 checkmates", 10, cnt("mates"), 25);
+      addAch("quick", "skill", "⚡", "Quick Strike", "Win in 20 moves or fewer", 1, cnt("quickWins"), 15);
+      addAch("long", "skill", "🐢", "Marathon", "Win a game of 60+ moves", 1, cnt("longWins"), 15);
+      addAch("time", "skill", "⏱️", "Clock Watcher", "Win on time", 1, cnt("timeWins"), 10);
+      addAch("black1", "skill", "♚", "Dark Side", "Win as Black", 1, cnt("blackWins"), 10);
+      addAch("stale", "skill", "🤝", "Stalemate", "End a game in stalemate", 1, cnt("stalemates"), 10);
+      addAch("hint1", "special", "💡", "Helping Hand", "Use a hint", 1, cnt("hints"), 5);
+      addAch("review1", "special", "🔍", "Reviewer", "Review an earlier position", 1, cnt("reviews"), 5);
+      addAch("avatar1", "special", "🎭", "New Look", "Pick an avatar", 1, cnt("avatarSet"), 5);
+      addAch("export1", "special", "💾", "Backed Up", "Export a save code", 1, cnt("exported"), 5);
+      addAch("google1", "special", "🔑", "Signed In", "Sign in with Google", 1, cnt("signedIn"), 10);
+      addAch("skins8", "special", "🎨", "Collector", "Unlock 8 skins", 8, () => skinsUnlocked(), 20);
+      addAch("skinsAll", "special", "🖼️", "Completionist", "Unlock every skin", BOARD_SKINS.length + PIECE_SETS.length, () => skinsUnlocked(), 40);
+      const BADGES = ACHIEVEMENTS;
+
+      function bump(k, n = 1) {
+        const s = playerStats;
+        s.st = s.st || {};
+        s.st[k] = (s.st[k] || 0) + n;
+        checkBadges();
+        savePlayerStats();
+      }
       function checkBadges() {
         const have = playerStats.badges || (playerStats.badges = []);
+        let any = false;
         BADGES.forEach(b => {
-          if (!have.includes(b.id) && b.test(playerStats)) { have.push(b.id); toast(`${b.icon} Badge unlocked: ${b.name}`); }
+          if (!have.includes(b.id) && b.test(playerStats)) { have.push(b.id); any = true; toast(`🏆 Achievement unlocked: ${b.name} (+${b.pts})`); }
         });
+        if (any) { updateSidebar(); if ($("achView").style.display === "block") renderAchView(); }
       }
-      function recordFinished(winnerColor) {
+      function recordFinished(winnerColor, g) {
         const s = playerStats, today = TODAY();
         const before = unlockedNames();
         s.finished = (s.finished || 0) + 1;
@@ -1709,6 +1832,14 @@
           s.beat = Object.assign({}, s.beat, { [settings.botLevel]: true });
           if (settings.daily && s.dailyDone !== today) { s.dailyDone = today; s.dailyWins = (s.dailyWins || 0) + 1; toast("🎯 Daily challenge complete!"); }
         }
+        if (human && winnerColor === human && settings.mode === "bot" && !settings.hintUsed) {
+          const plyN = g ? g.moveHistory.length : 0;
+          if (plyN <= 40) bump("quickWins");
+          if (plyN >= 120) bump("longWins");
+          if (human === "b") bump("blackWins");
+          if (g && g.resultTitle === "Time Out!") bump("timeWins");
+        }
+        if (g && g.resultTitle === "Stalemate!") bump("stalemates");
         if (settings.mode === "bot" && settings.hintUsed) toast("Hint used — this game was unrated");
         checkBadges();
         savePlayerStats();
@@ -1738,10 +1869,11 @@
         c.classList.toggle("hot", st > 0);
         c.classList.toggle("risk", atRisk);
         c.title = atRisk ? "Play a game today to keep your streak!" : st > 0 ? `${st}-day streak` : "Finish a game today to start a streak";
-        $("profileBtn").textContent = (playerStats.avatar || "😎") + " " + currentProfile;
+        $("profileBtn").textContent = (playerStats.avatar || "😎") + " " + profileLabel();
         const d = dailyPick(), done = playerStats.dailyDone === TODAY();
         $("dailyBtn").textContent = done ? "✅ Daily done" : `🎯 vs ${BOT_PROFILES[d.bot].name}`;
         $("dailyBtn").title = `Daily Challenge: beat ${BOT_PROFILES[d.bot].name} (${BOT_PROFILES[d.bot].rating}) as ${d.side === "w" ? "White" : "Black"}, no hints`;
+        updateSidebar();
       }
 
       // ===== Hint, eval bar, review, PGN =====
@@ -1754,6 +1886,7 @@
           if (!mv) return;
           hintMove = mv;
           if (settings.mode === "bot") settings.hintUsed = true;
+          bump("hints");
           renderBoard();
           updateStatusBanner();
         }, 30);
@@ -1779,6 +1912,7 @@
       function goView(i) {
         const n = state.plies.length - 1;
         if (i === null || i >= n) viewIndex = null; else viewIndex = Math.max(0, i);
+        if (viewIndex !== null) bump("reviews");
         renderBoard(); renderReviewControls();
       }
       function stepView(d) {
@@ -1819,16 +1953,17 @@
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
       const cleanName = n => String(n || "").trim().replace(/[^\w .\-]/g, "").slice(0, 20).trim();
       function listProfiles() {
-        const out = new Set([currentProfile]);
+        const out = new Set(isSignedIn() ? [] : [currentProfile]);
         try {
           for (let i = 0; i < localStorage.length; i++) {
             const k = localStorage.key(i);
-            if (k && k.startsWith("chessfun_stats_v2:")) out.add(k.slice("chessfun_stats_v2:".length));
+            if (k && k.startsWith("chessfun_stats_v2:")) { const n = k.slice("chessfun_stats_v2:".length); if (!n.startsWith("g_")) out.add(n); }
           }
         } catch (e) {}
         return [...out].sort();
       }
       function switchProfile(name) {
+        if (!name.startsWith("g_")) googleToken = null;
         currentProfile = name;
         try { localStorage.setItem(CUR_KEY, name); } catch (e) {}
         playerStats = loadPlayerStats(); prefs = loadPrefs(); soundEnabled = prefs.sound;
@@ -1874,24 +2009,33 @@
             <div class="stat-box"><b>${s.bestStreak || 0}</b><small>Best streak</small></div>
             <div class="stat-box"><b>${s.dailyWins || 0}</b><small>Daily wins</small></div>
           </div>
-          <p class="note">New players start at 1200. Your first 20 rated games move your rating faster. Games where you use a hint are unrated.</p>
+          <p class="note">New players start at 400. Your first 20 rated games move your rating faster. Games where you use a hint are unrated.</p>
           <h4>Last 14 days</h4><div class="cal">${cal}</div>
           <h4>Avatar</h4><div class="av-grid">${avs}</div>
-          <h4>Badges (${(s.badges || []).length}/${BADGES.length})</h4><div class="badge-grid">${badges}</div>
+          <h4>Achievements</h4>
+          <p class="note">${(s.badges || []).filter(id => BADGES.some(b => b.id === id)).length} of ${BADGES.length} unlocked.</p>
+          <button class="mini-btn" data-act="ach">Open achievements page</button>
           <h4>Still locked</h4><ul>${lockHtml}</ul>
+          <h4>Account</h4>
+          ${isSignedIn()
+            ? `<p class="note">Signed in as <b>${esc(s.email || "your Google account")}</b>. Cloud sync: ${syncState === "ok" ? "on ✅" : syncState === "off" ? "not switched on yet — progress is saved on this device" : "waiting"}.</p><button class="mini-btn" data-act="gsignout">Sign out</button>`
+            : `<p class="note">Sign in with Google to keep your progress under your account.</p>${GOOGLE_CLIENT_ID ? '<div id="pfGBtn"></div>' : '<button class="mini-btn" data-act="gsignin">Sign in with Google</button>'}`}
           <h4>Profiles on this device</h4>
           <div class="row"><select id="pfSwitch" data-act="switch">${profs}</select></div>
           <div class="row" style="margin-top:8px"><input type="text" id="pfNewName" maxlength="20" placeholder="New profile name" /><button class="mini-btn" data-act="create">Create</button></div>
           <h4>Move to another device</h4>
           <textarea id="pfCode" placeholder="Save code appears here, or paste one to import"></textarea>
           <div class="row" style="margin-top:8px"><button class="mini-btn" data-act="export">Export save code</button><button class="mini-btn" data-act="import">Import save code</button></div>
-          <p class="note">Profiles live in this browser — there are no passwords and nothing is sent to a server. Clearing site data erases them, so export a save code to keep a backup.</p>`;
+          <p class="note">Profiles live in this browser — guest profiles stay on this device and use no passwords. Signed-in accounts also sync to the cloud once sync is switched on. Clearing site data erases them, so export a save code to keep a backup.</p>`;
+        if (!isSignedIn() && GOOGLE_CLIENT_ID && window.google && google.accounts && $("pfGBtn")) {
+          google.accounts.id.renderButton($("pfGBtn"), { theme: "filled_black", size: "large", shape: "pill", text: "signin_with" });
+        }
       }
       $("pfBody").addEventListener("click", e => {
         const t = e.target.closest("[data-act]");
         if (!t) return;
         const act = t.dataset.act;
-        if (act === "avatar") { playerStats.avatar = t.dataset.v; savePlayerStats(); renderProfile(); renderAll(); }
+        if (act === "avatar") { playerStats.avatar = t.dataset.v; savePlayerStats(); bump("avatarSet"); renderProfile(); renderAll(); }
         else if (act === "create") {
           const name = cleanName($("pfNewName").value);
           if (!name) { toast("Pick a name (letters, numbers, spaces)"); return; }
@@ -1901,7 +2045,10 @@
           }
           switchProfile(name);
         }
-        else if (act === "export") { $("pfCode").value = exportCode(); $("pfCode").select(); }
+        else if (act === "export") { bump("exported"); $("pfCode").value = exportCode(); $("pfCode").select(); }
+        else if (act === "ach") { $("profileDlg").classList.remove("show"); showView("ach"); }
+        else if (act === "gsignin") googleSignInClick();
+        else if (act === "gsignout") signOutGoogle();
         else if (act === "import") {
           const parsed = parseCode($("pfCode").value);
           if (!parsed) { toast("That save code isn't valid"); return; }
@@ -1921,12 +2068,180 @@
       $("pfClose").addEventListener("click", () => $("profileDlg").classList.remove("show"));
       $("profileDlg").addEventListener("click", e => { if (e.target === $("profileDlg")) $("profileDlg").classList.remove("show"); });
 
+      // ===== Sidebar, views, achievements page =====
+      let achCat = "all";
+      const ACH_CATS = [["all", "All"], ["play", "Playing"], ["streak", "Streaks"], ["rating", "Rating"], ["bots", "Bots"], ["skill", "Skill"], ["special", "Special"]];
+      const levelOf = pts => 1 + Math.floor(pts / 40);
+      function achStats() {
+        const have = new Set(playerStats.badges || []);
+        let pts = 0, n = 0;
+        ACHIEVEMENTS.forEach(a => { if (have.has(a.id)) { pts += a.pts; n++; } });
+        return { pts, n, total: ACHIEVEMENTS.length };
+      }
+      function profileLabel() { return playerStats.display || currentProfile; }
+      function updateSidebar() {
+        const a = achStats();
+        $("sbAchCount").textContent = `${a.n}/${a.total}`;
+        $("sbName").textContent = profileLabel();
+        $("sbAvatar").textContent = playerStats.avatar || "😎";
+        $("sbMeta").textContent = `Lv ${levelOf(a.pts)} · ${playerStats.elo} · 🔥 ${effStreak()}`;
+        updateAuthUI();
+      }
+      function showView(v) {
+        const ach = v === "ach";
+        $("playView").style.display = ach ? "none" : "flex";
+        $("achView").style.display = ach ? "block" : "none";
+        document.querySelectorAll(".sb-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+        if (ach) renderAchView();
+        try { history.replaceState(null, "", ach ? "#achievements" : "#play"); } catch (e) {}
+        window.scrollTo(0, 0);
+      }
+      function renderAchView() {
+        const have = new Set(playerStats.badges || []);
+        const a = achStats(), totalPts = ACHIEVEMENTS.reduce((t, x) => t + x.pts, 0);
+        const pct = Math.round(100 * a.n / a.total);
+        $("achSummary").innerHTML = `<div><b style="font-size:1.1rem">Level ${levelOf(a.pts)}</b> · ${a.pts} / ${totalPts} points · ${a.n} of ${a.total} unlocked (${pct}%)</div><div class="bar"><i style="width:${pct}%"></i></div>`;
+        $("achTabs").innerHTML = ACH_CATS.map(([id, name]) => {
+          const list = id === "all" ? ACHIEVEMENTS : ACHIEVEMENTS.filter(x => x.cat === id);
+          const got = list.filter(x => have.has(x.id)).length;
+          return `<button class="ach-tab${id === achCat ? " active" : ""}" data-cat="${id}">${name} ${got}/${list.length}</button>`;
+        }).join("");
+        const list = achCat === "all" ? ACHIEVEMENTS : ACHIEVEMENTS.filter(x => x.cat === achCat);
+        $("achGrid").innerHTML = list.map(x => {
+          const got = have.has(x.id);
+          const cur = Math.min(x.target, Math.floor(x.get(playerStats)));
+          const w = got ? 100 : Math.round(100 * cur / x.target);
+          return `<div class="ach-card${got ? " got" : ""}"><span class="ico">${x.icon}</span><div class="nm"><span>${esc(x.name)}</span><span class="pts">+${x.pts}</span></div><div class="ds">${esc(x.desc)}</div><div><div class="pb"><i style="width:${w}%"></i></div><div class="pt">${got ? "✅ Unlocked" : cur + " / " + x.target}</div></div></div>`;
+        }).join("");
+      }
+      $("achTabs").addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (b) { achCat = b.dataset.cat; renderAchView(); } });
+      document.querySelectorAll(".sb-item[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+      $("sbDaily").addEventListener("click", () => { showView("play"); startDailyChallenge(); });
+      $("sbProfile").addEventListener("click", openProfile);
+
+      // ===== Google sign-in + optional cloud sync =====
+      // To switch on Google sign-in: create an OAuth "Web application" client ID in Google Cloud Console,
+      // add this site's address as an authorised JavaScript origin, and paste the client ID here.
+      const GOOGLE_CLIENT_ID = "";
+      let googleToken = null;
+      let syncState = "local";   // local | ok | off | error
+      let syncTimer = null;
+      const isSignedIn = () => currentProfile.startsWith("g_");
+      function b64urlJSON(seg) {
+        const s = seg.replace(/-/g, "+").replace(/_/g, "/");
+        return JSON.parse(decodeURIComponent(escape(atob(s + "=".repeat((4 - s.length % 4) % 4)))));
+      }
+      function updateAuthUI() {
+        const host = $("gBtnHost"), out = $("sbSignOut"), note = $("sbAuthNote");
+        if (isSignedIn()) {
+          host.style.display = "none"; out.style.display = "";
+          note.textContent = (playerStats.email || "Signed in") + (syncState === "ok" ? " · synced" : "");
+        } else {
+          host.style.display = ""; out.style.display = "none";
+          note.textContent = GOOGLE_CLIENT_ID ? "Sign in to keep your progress under your account." : "Progress is saved on this device.";
+        }
+      }
+      function showGoogleSetup() {
+        $("pfBody").innerHTML = `<h4>Google sign-in isn't switched on yet</h4><p class="note">The site owner needs to create a Google OAuth <b>Web client ID</b> (Google Cloud Console → APIs &amp; Services → Credentials), add <b>${esc(location.origin)}</b> as an authorised JavaScript origin, and put the client ID into <code>GOOGLE_CLIENT_ID</code> in index.html. Until then, progress is saved on this device.</p>`;
+        $("profileDlg").classList.add("show");
+      }
+      function googleSignInClick() {
+        if (!GOOGLE_CLIENT_ID) { showGoogleSetup(); return; }
+        try { google.accounts.id.prompt(); } catch (e) { toast("Google sign-in is still loading — try again in a moment"); }
+      }
+      function onGoogleCredential(resp) {
+        try {
+          const claims = b64urlJSON(resp.credential.split(".")[1]);
+          if (claims.aud !== GOOGLE_CLIENT_ID || !claims.sub || claims.exp * 1000 < Date.now()) throw new Error("bad token");
+          googleToken = resp.credential;
+          const key = "g_" + String(claims.sub).replace(/\W/g, "");
+          const email = String(claims.email || "").slice(0, 100), display = String(claims.name || claims.email || "Player").slice(0, 40);
+          if (currentProfile === key) {
+            playerStats.email = email; playerStats.display = display;
+            syncDown().then(() => { renderAll(); });
+            return;
+          }
+          const prev = playerStats, prevLocal = !isSignedIn();
+          currentProfile = key;
+          try { localStorage.setItem(CUR_KEY, key); } catch (e) {}
+          playerStats = loadPlayerStats();
+          if (prevLocal && (prev.finished || 0) > 0 && (playerStats.finished || 0) === 0 && confirm("Move your current progress into your Google account?")) {
+            playerStats = sanitizeStats(prev);
+          }
+          playerStats.email = email; playerStats.display = display;
+          prefs = loadPrefs(); soundEnabled = prefs.sound;
+          bump("signedIn");
+          syncDown().then(() => {
+            populateSkinSelects(); applyTheme(prefs.theme); applyPieces(prefs.pieces); renderSoundBtn();
+            startNewGame();
+            toast("✅ Signed in as " + display);
+          });
+        } catch (e) { toast("Google sign-in failed — please try again"); }
+      }
+      function signOutGoogle() {
+        googleToken = null; syncState = "local";
+        try { google.accounts.id.disableAutoSelect(); } catch (e) {}
+        switchProfile("Guest");
+        toast("Signed out");
+      }
+      async function syncDown() {
+        if (!googleToken || !isSignedIn()) return;
+        try {
+          const r = await fetch("/api/profile", { headers: { Authorization: "Bearer " + googleToken } });
+          if (!r.ok) { syncState = r.status === 503 || r.status === 404 ? "off" : "error"; return; }
+          const { data } = await r.json();
+          if (data && data.stats) {
+            const remote = sanitizeStats(data.stats);
+            if ((remote.finished || 0) > (playerStats.finished || 0)) {
+              remote.email = playerStats.email; remote.display = playerStats.display;
+              playerStats = remote;
+              if (data.prefs) { prefs.theme = String(data.prefs.theme || prefs.theme); prefs.pieces = String(data.prefs.pieces || prefs.pieces); }
+              savePrefs();
+            }
+          }
+          syncState = "ok";
+          syncUp();
+        } catch (e) { syncState = "error"; }
+      }
+      function syncUp() {
+        if (!googleToken || !isSignedIn() || syncState === "off") return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(async () => {
+          try {
+            const r = await fetch("/api/profile", {
+              method: "PUT",
+              headers: { Authorization: "Bearer " + googleToken, "Content-Type": "application/json" },
+              body: JSON.stringify({ stats: Object.assign({}, playerStats, { email: "" }), prefs })
+            });
+            syncState = r.ok ? "ok" : r.status === 503 || r.status === 404 ? "off" : "error";
+          } catch (e) { syncState = "error"; }
+        }, 800);
+      }
+      function initGoogle() {
+        const host = $("gBtnHost");
+        if (!GOOGLE_CLIENT_ID) {
+          host.innerHTML = `<button class="sb-item" id="gSetupBtn"><span class="ico">🔑</span><span>Sign in with Google</span></button>`;
+          $("gSetupBtn").addEventListener("click", showGoogleSetup);
+          return;
+        }
+        const s = document.createElement("script");
+        s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+        s.onload = () => {
+          google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential, auto_select: true });
+          google.accounts.id.renderButton(host, { theme: "filled_black", size: "large", shape: "pill", text: "signin_with", width: 190 });
+          if (isSignedIn()) google.accounts.id.prompt();
+        };
+        document.head.appendChild(s);
+      }
+      $("sbSignOut").addEventListener("click", signOutGoogle);
+
       function renderSoundBtn() { soundToggleBtn.textContent = soundEnabled ? "🔊 Sound On" : "🔇 Sound Off"; }
       function toggleSound() { soundEnabled = !soundEnabled; prefs.sound = soundEnabled; savePrefs(); renderSoundBtn(); if (soundEnabled) playSound("move"); }
       soundToggleBtn.addEventListener("click", toggleSound);
 
       document.addEventListener("keydown", e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if ($("achView").style.display === "block") return;
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "select" || tag === "textarea") return;
         const k = e.key.toLowerCase();
@@ -1951,6 +2266,8 @@
       renderSoundBtn();
       renderHeaderStats();
       startNewGame();
+      initGoogle();
+      showView(location.hash === "#achievements" ? "ach" : "play");
     })();
   </script>
 </body>
