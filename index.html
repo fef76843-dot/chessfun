@@ -2160,7 +2160,7 @@
         document.querySelectorAll(".sb-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
         if (v === "ach") renderAchView();
         if (v === "friends") { renderFriends(); socialSync(); }
-        if (v === "board") renderBoard();
+        if (v === "board") renderLeaderboard();
         try { history.replaceState(null, "", "#" + v); } catch (e) {}
         window.scrollTo(0, 0);
       }
@@ -2250,7 +2250,7 @@
           <div class="soc-card"><h2>Your friends (${social.friends.length})</h2>${fr || `<p>No friends yet — send a request using their username.</p>`}</div>
           ${out ? `<div class="soc-card"><h2>Waiting for a reply</h2>${out}</div>` : ""}`;
       }
-      async function renderBoard() {
+      async function renderLeaderboard() {
         const v = $("boardView");
         v.innerHTML = `<h1>📊 Leaderboard</h1><div class="soc-card" id="lbBody"><p>Loading…</p></div>`;
         const r = await api({ op: "board" });
