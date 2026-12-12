@@ -249,6 +249,15 @@
     .content { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
     #playView { width: 100%; display: flex; flex-direction: column; align-items: center; }
     @media (min-width: 901px) { header .brand { display: none; } header { justify-content: flex-end; } }
+    @media (min-width: 901px) and (max-width: 1240px) {
+      .sidebar { width: 68px; flex-basis: 68px; padding: 12px 8px; align-items: stretch; }
+      .sb-brand span:last-child, .sb-item > span:not(.ico), .sb-user div, .sb-note, #gBtnHost, #sbSignOut { display: none !important; }
+      .sb-brand { justify-content: center; padding: 4px 0 12px; }
+      .sb-item { justify-content: center; padding: 10px 0; position: relative; }
+      .sb-user { justify-content: center; padding: 8px 0; }
+      .sb-item em { position: absolute; top: 2px; right: 2px; margin: 0; font-size: 0.6rem; padding: 1px 5px; }
+      #sbFriendCount[style*="none"] { display: none !important; }
+    }
     @media (max-width: 900px) {
       .shell { flex-direction: column; }
       .sidebar { position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: 100%; height: 60px; flex: none; flex-direction: row; align-items: center; justify-content: space-around; padding: 6px 8px; border-right: none; border-top: 1px solid var(--border); overflow: visible; }
@@ -2492,6 +2501,7 @@
       renderHeaderStats();
       startNewGame();
       initGoogle();
+      document.querySelectorAll(".sb-item").forEach(b => { const n = b.querySelector("span:last-of-type"); if (n && !b.title) b.title = n.textContent.trim(); });
       showView(({ "#achievements": "ach", "#ach": "ach", "#friends": "friends", "#board": "board" })[location.hash] || "play");
       if (account) socialSync();
       setInterval(() => { if (account && !document.hidden) socialSync(); }, 60000);
