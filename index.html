@@ -1855,6 +1855,8 @@
       addAch("avatar1", "special", "🎭", "New Look", "Pick an avatar", 1, cnt("avatarSet"), 5);
       addAch("export1", "special", "💾", "Backed Up", "Export a save code", 1, cnt("exported"), 5);
       addAch("google1", "special", "🔑", "Signed In", "Sign in with Google", 1, cnt("signedIn"), 10);
+      addAch("name1", "special", "🏷️", "Name Tag", "Claim a unique username", 1, cnt("username"), 10);
+      addAch("friend1", "special", "🤝", "Made a Friend", "Add your first friend", 1, cnt("friend"), 10);
       addAch("skins8", "special", "🎨", "Collector", "Unlock 8 skins", 8, () => skinsUnlocked(), 20);
       addAch("skinsAll", "special", "🖼️", "Completionist", "Unlock every skin", BOARD_SKINS.length + PIECE_SETS.length, () => skinsUnlocked(), 40);
       const BADGES = ACHIEVEMENTS;
@@ -2011,7 +2013,7 @@
 
       // ===== Profiles =====
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const cleanName = n => String(n || "").trim().replace(/[^\w .\-]/g, "").slice(0, 20).trim();
+      const cleanName = n => String(n || "").trim().replace(/[^\w .\-]/g, "").replace(/^g_+/i, "").slice(0, 20).trim();
       function listProfiles() {
         const out = new Set(isSignedIn() ? [] : [currentProfile]);
         try {
@@ -2208,7 +2210,10 @@
       const myPublic = () => ({ elo: playerStats.elo, avatar: playerStats.avatar, ach: achStats().n, streak: effStreak(), wins: playerStats.wins, games: playerStats.finished });
       let socialTimer = null;
       function socialSyncSoon() { if (!account) return; clearTimeout(socialTimer); socialTimer = setTimeout(socialSync, 1500); }
-      function applySocial(r) { social.friends = r.friends || []; social.incoming = r.incoming || []; social.outgoing = r.outgoing || []; social.err = ""; }
+      function applySocial(r) {
+        social.friends = r.friends || []; social.incoming = r.incoming || []; social.outgoing = r.outgoing || []; social.err = "";
+        if (social.friends.length && !(playerStats.st && playerStats.st.friend)) bump("friend");
+      }
       async function socialSync() {
         if (!account) return;
         const r = await api(Object.assign({ op: "sync", pub: myPublic() }, authBody()));
@@ -2291,7 +2296,7 @@
           t.disabled = false;
           if (r.ok) {
             account = { user: n, secret }; saveAccount(); showKey = true; social.msg = "";
-            toast("✅ Welcome, " + n + "!"); bump("signedIn"); updateSidebar(); renderHeaderStats(); await socialSync(); renderFriends();
+            toast("✅ Welcome, " + n + "!"); bump("username"); updateSidebar(); renderHeaderStats(); await socialSync(); renderFriends();
           } else { h.textContent = r.status === 409 ? "❌ That username is taken or reserved" : r.status === 503 ? "Friends server isn't set up yet" : "Couldn't claim it — try again"; h.className = "un-hint bad"; }
         } else if (t.id === "lgGo") {
           const n = $("lgName").value.trim(), k = $("lgKey").value.trim().toLowerCase(), h = $("lgHint");
@@ -2456,7 +2461,8 @@
 
       document.addEventListener("keydown", e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (currentView !== "play") return;
+        if (e.key === "Escape") { $("profileDlg").classList.remove("show"); return; }
+        if (currentView !== "play" || $("profileDlg").classList.contains("show")) return;
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "select" || tag === "textarea") return;
         const k = e.key.toLowerCase();
