@@ -128,6 +128,17 @@ export async function onRequestPost({ request, env }) {
     return J({ ok: true, gameId: g.id, forfeit, me: pub(me) });
   }
 
+  // Live move check, like chess.com: nothing is saved, the server just replays the game so far
+  // plus the new move and says yes or no. A "no" simply refuses the move; it never costs rating.
+  if (b.op === "rankedMove") {
+    const g = await loadGame(me.name);
+    if (!g || g.closed || g.id !== String(b.gameId || "")) return J({ error: "no open ranked game" }, 409);
+    const mv = b.moves;
+    if (!Array.isArray(mv) || mv.length === 0 || (mv.length % 2 === 1) !== (g.side === "w")) return J({ ok: false, error: "not your move" });
+    const rep = replay(mv);
+    return J(rep.ok ? { ok: true } : { ok: false, error: rep.error });
+  }
+
   if (b.op === "rankedFinish") {
     const g = await loadGame(me.name);
     if (!g || g.closed || g.id !== String(b.gameId || "")) return J({ error: "no open ranked game" }, 409);

@@ -1479,6 +1479,21 @@
           if (!state.gameOver) { startClock(); if (isBotTurnNow()) triggerBotTurn(); }
         });
       }
+      // In ranked games the server approves each of your moves first (nothing is stored). A refused move just snaps back.
+      let moveLock = false;
+      async function humanMove(move) {
+        if (!(settings.ranked && settings.mode === "bot" && rankedId)) { executeMove(move, true); return; }
+        if (moveLock) return;
+        moveLock = true;
+        const coord = sqToAlg(move.from.r, move.from.c) + sqToAlg(move.to.r, move.to.c) + (move.promotion || "");
+        const seq = rankedSeq, id = rankedId;
+        let r = null;
+        try { r = await api(Object.assign({ op: "rankedMove", gameId: id, moves: rankedMoves.concat(coord) }, authBody())); } catch (e) {}
+        moveLock = false;
+        if (seq !== rankedSeq || state.gameOver) return;
+        if (r && r.ok === false) { selectedSq = null; legalMovesForSelected = []; renderBoard(); toast("That move was refused by the server"); return; }
+        executeMove(move, true); // approved, or the server was unreachable (the final check still applies)
+      }
       async function submitRanked(s, winnerColor, title) {
         const outcome = winnerColor === null ? "draw" : winnerColor === settings.playerColor ? "win" : "loss";
         const how = title === "You Resigned" ? "resign" : title === "Time Out!" ? "timeout" : "over";
@@ -1517,7 +1532,7 @@
         const matching = legalMovesForSelected.filter(m => m.to.r === r && m.to.c === c);
         if (matching.length) {
           if (matching.length > 1 && matching[0].promotion) openPromotionModal(matching);
-          else executeMove(matching[0], true);
+          else humanMove(matching[0]);
           return;
         }
         const clicked = state.board[r][c];
@@ -1543,7 +1558,7 @@
             const chosen = pendingPromotionMove.find(m => m.promotion === type);
             pendingPromotionMove = null;
             promoModal.classList.remove("show");
-            if (chosen) executeMove(chosen, true);
+            if (chosen) humanMove(chosen);
           });
           promoChoices.appendChild(btn);
         });
