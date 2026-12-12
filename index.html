@@ -279,6 +279,60 @@
     .ach-card .pb { height: 6px; background: var(--bg-dark); border-radius: 4px; overflow: hidden; margin-bottom: 3px; }
     .ach-card .pb i { display: block; height: 100%; background: var(--accent); }
     .ach-card .pt { font-size: 0.68rem; color: var(--text-muted); }
+
+    /* ===== Visual polish v3 ===== */
+    body { background: radial-gradient(1100px 560px at 15% -10%, rgba(129, 182, 76, 0.16), transparent 60%), radial-gradient(900px 520px at 100% 0%, rgba(90, 130, 255, 0.12), transparent 55%), radial-gradient(700px 500px at 50% 120%, rgba(200, 120, 255, 0.08), transparent 60%), var(--bg-dark); background-attachment: fixed; }
+    .sidebar { background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0)), var(--bg-panel); box-shadow: 4px 0 24px rgba(0,0,0,0.25); }
+    .sb-item { transition: background .15s, transform .12s, color .15s; }
+    .sb-item:hover { transform: translateX(3px); }
+    .sb-item.active { background: linear-gradient(90deg, rgba(129,182,76,0.22), var(--bg-card)); }
+    .sb-item em.alert { background: #e5534b; color: #fff; }
+    .board-wrapper { border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.05); }
+    .side-panel, .player-bar, .evalbar { backdrop-filter: blur(6px); }
+    .side-panel { border-radius: 14px; box-shadow: 0 10px 34px rgba(0,0,0,0.3); }
+    button { transition: transform .1s, filter .15s, box-shadow .15s; }
+    button:hover:not(:disabled) { filter: brightness(1.1); }
+    button:active:not(:disabled) { transform: translateY(1px) scale(0.99); }
+    .ach-card, .soc-card, .lb-row { transition: transform .15s, box-shadow .15s; }
+    .ach-card:hover, .soc-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(0,0,0,0.3); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+    .ach-view, .soc-view, #playView { animation: popIn .25s ease; }
+    .toast { border-left: 4px solid var(--accent); box-shadow: 0 8px 26px rgba(0,0,0,0.4); }
+    #confettiCv { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* ===== Friends / leaderboard ===== */
+    .soc-view { width: 100%; max-width: 900px; padding: 20px 16px 40px; display: none; }
+    .soc-view h1 { font-size: 1.6rem; margin-bottom: 14px; }
+    .soc-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .soc-card h2 { font-size: 1.05rem; margin-bottom: 8px; }
+    .soc-card p, .soc-card .muted { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .soc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .soc-input { flex: 1; min-width: 180px; background: var(--bg-dark); border: 1px solid var(--border); color: var(--text-main); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; }
+    .soc-input:focus { outline: 2px solid var(--accent); }
+    .soc-btn { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #5d8734; }
+    .soc-btn.ghost { background: var(--bg-card); color: var(--text-main); box-shadow: none; border: 1px solid var(--border); }
+    .soc-btn.danger { background: #b9423b; box-shadow: 0 3px 0 #7d2a25; }
+    .soc-btn.sm { padding: 6px 10px; font-size: 0.78rem; box-shadow: none; }
+    .un-hint { font-size: 0.8rem; min-height: 1.2em; margin-top: 6px; }
+    .un-hint.ok { color: #81b64c; } .un-hint.bad { color: #e5534b; }
+    .me-card { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+    .me-card .big { font-size: 2.6rem; }
+    .me-card b { font-size: 1.3rem; }
+    .friend-row, .lb-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg-card); margin-bottom: 8px; border: 1px solid transparent; }
+    .friend-row .av, .lb-row .av { font-size: 1.6rem; }
+    .friend-row .nm, .lb-row .nm { font-weight: 800; }
+    .friend-row .sub, .lb-row .sub { font-size: 0.75rem; color: var(--text-muted); }
+    .friend-row .grow, .lb-row .grow { flex: 1; min-width: 0; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #666; margin-right: 5px; }
+    .dot.on { background: #81b64c; box-shadow: 0 0 8px #81b64c; }
+    .lb-row.me { border-color: var(--accent); background: linear-gradient(90deg, rgba(129,182,76,0.16), var(--bg-card)); }
+    .lb-row.fr { border-color: rgba(90,130,255,0.5); }
+    .lb-rank { width: 34px; text-align: center; font-weight: 900; color: var(--text-muted); }
+    .lb-row:nth-child(1) .lb-rank { color: #f5c542; } .lb-row:nth-child(2) .lb-rank { color: #c0c8d4; } .lb-row:nth-child(3) .lb-rank { color: #cd8b4b; }
+    .lb-elo { font-weight: 900; color: var(--accent); }
+    .key-box { font-family: monospace; font-size: 0.72rem; word-break: break-all; background: var(--bg-dark); border-radius: 8px; padding: 8px; margin: 6px 0; }
+    details.soc-more { margin-top: 12px; color: var(--text-muted); font-size: 0.85rem; }
+    details.soc-more summary { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -289,6 +343,8 @@
     <button class="sb-item active" data-view="play"><span class="ico">♟️</span><span>Play</span></button>
     <button class="sb-item" id="sbDaily"><span class="ico">🎯</span><span>Daily Challenge</span></button>
     <button class="sb-item" data-view="ach"><span class="ico">🏆</span><span>Achievements</span><em id="sbAchCount">0/0</em></button>
+    <button class="sb-item" data-view="friends"><span class="ico">👥</span><span>Friends</span><em id="sbFriendCount" style="display:none">0</em></button>
+    <button class="sb-item" data-view="board"><span class="ico">📊</span><span>Leaderboard</span></button>
     <button class="sb-item" id="sbProfile"><span class="ico">👤</span><span>Profile</span></button>
     <div class="sb-spacer"></div>
     <div class="sb-user"><span class="av" id="sbAvatar">😎</span><div><b id="sbName">Guest</b><small id="sbMeta">Lv 1</small></div></div>
@@ -511,6 +567,9 @@
     <div class="ach-tabs" id="achTabs"></div>
     <div class="ach-grid" id="achGrid"></div>
   </section>
+
+  <section class="soc-view" id="friendsView"></section>
+  <section class="soc-view" id="boardView"></section>
   </div><!-- /content -->
   </div><!-- /shell -->
 
@@ -642,7 +701,7 @@
         } catch (e) {}
         return defaultStats();
       }
-      function savePlayerStats() { try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {} if (typeof syncUp === "function") syncUp(); }
+      function savePlayerStats() { try { localStorage.setItem(statsKey(), JSON.stringify(playerStats)); } catch (e) {} if (typeof syncUp === "function") syncUp(); try { socialSyncSoon(); } catch (e) {} }
       function loadPrefs() {
         try { const raw = localStorage.getItem(prefsKey()); if (raw) return Object.assign({ theme: "green", pieces: "classic", sound: true }, JSON.parse(raw)); } catch (e) {}
         return { theme: "green", pieces: "classic", sound: true };
@@ -1833,6 +1892,7 @@
           if (settings.daily && s.dailyDone !== today) { s.dailyDone = today; s.dailyWins = (s.dailyWins || 0) + 1; toast("🎯 Daily challenge complete!"); }
         }
         if (human && winnerColor === human && settings.mode === "bot" && !settings.hintUsed) {
+          confetti();
           const plyN = g ? g.moveHistory.length : 0;
           if (plyN <= 40) bump("quickWins");
           if (plyN >= 120) bump("longWins");
@@ -2069,6 +2129,7 @@
       $("profileDlg").addEventListener("click", e => { if (e.target === $("profileDlg")) $("profileDlg").classList.remove("show"); });
 
       // ===== Sidebar, views, achievements page =====
+      let currentView = "play";
       let achCat = "all";
       const ACH_CATS = [["all", "All"], ["play", "Playing"], ["streak", "Streaks"], ["rating", "Rating"], ["bots", "Bots"], ["skill", "Skill"], ["special", "Special"]];
       const levelOf = pts => 1 + Math.floor(pts / 40);
@@ -2078,22 +2139,29 @@
         ACHIEVEMENTS.forEach(a => { if (have.has(a.id)) { pts += a.pts; n++; } });
         return { pts, n, total: ACHIEVEMENTS.length };
       }
-      function profileLabel() { return playerStats.display || currentProfile; }
+      function profileLabel() { return (account && account.user) || playerStats.display || currentProfile; }
       function updateSidebar() {
         const a = achStats();
         $("sbAchCount").textContent = `${a.n}/${a.total}`;
         $("sbName").textContent = profileLabel();
+        const fc = $("sbFriendCount"), pend = (social.incoming || []).length;
+        fc.style.display = pend ? "" : "none"; fc.textContent = pend; fc.classList.add("alert");
         $("sbAvatar").textContent = playerStats.avatar || "😎";
         $("sbMeta").textContent = `Lv ${levelOf(a.pts)} · ${playerStats.elo} · 🔥 ${effStreak()}`;
         updateAuthUI();
       }
       function showView(v) {
-        const ach = v === "ach";
-        $("playView").style.display = ach ? "none" : "flex";
-        $("achView").style.display = ach ? "block" : "none";
+        if (!["play", "ach", "friends", "board"].includes(v)) v = "play";
+        currentView = v;
+        $("playView").style.display = v === "play" ? "flex" : "none";
+        $("achView").style.display = v === "ach" ? "block" : "none";
+        $("friendsView").style.display = v === "friends" ? "block" : "none";
+        $("boardView").style.display = v === "board" ? "block" : "none";
         document.querySelectorAll(".sb-item[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-        if (ach) renderAchView();
-        try { history.replaceState(null, "", ach ? "#achievements" : "#play"); } catch (e) {}
+        if (v === "ach") renderAchView();
+        if (v === "friends") { renderFriends(); socialSync(); }
+        if (v === "board") renderBoard();
+        try { history.replaceState(null, "", "#" + v); } catch (e) {}
         window.scrollTo(0, 0);
       }
       function renderAchView() {
@@ -2118,6 +2186,153 @@
       document.querySelectorAll(".sb-item[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
       $("sbDaily").addEventListener("click", () => { showView("play"); startDailyChallenge(); });
       $("sbProfile").addEventListener("click", openProfile);
+
+      // ===== Usernames, friends, leaderboard (server: /api/social) =====
+      const UNAME = /^[A-Za-z0-9_]{3,20}$/;
+      let account = null;
+      try {
+        const a = JSON.parse(localStorage.getItem("chessfun_account") || "null");
+        if (a && UNAME.test(a.user) && /^[a-f0-9]{64}$/.test(a.secret)) account = a;
+      } catch (e) {}
+      let social = { friends: [], incoming: [], outgoing: [], err: "", msg: "" };
+      let boardData = null, unTimer = null, showKey = false;
+      const saveAccount = () => { try { if (account) localStorage.setItem("chessfun_account", JSON.stringify(account)); else localStorage.removeItem("chessfun_account"); } catch (e) {} };
+      async function api(body) {
+        try {
+          const r = await fetch("/api/social", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+          let j = {}; try { j = await r.json(); } catch (e) {}
+          return Object.assign({ ok: r.ok, status: r.status }, j);
+        } catch (e) { return { ok: false, status: 0 }; }
+      }
+      const authBody = () => ({ user: account.user, secret: account.secret });
+      const myPublic = () => ({ elo: playerStats.elo, avatar: playerStats.avatar, ach: achStats().n, streak: effStreak(), wins: playerStats.wins, games: playerStats.finished });
+      let socialTimer = null;
+      function socialSyncSoon() { if (!account) return; clearTimeout(socialTimer); socialTimer = setTimeout(socialSync, 1500); }
+      function applySocial(r) { social.friends = r.friends || []; social.incoming = r.incoming || []; social.outgoing = r.outgoing || []; social.err = ""; }
+      async function socialSync() {
+        if (!account) return;
+        const r = await api(Object.assign({ op: "sync", pub: myPublic() }, authBody()));
+        if (r.ok) applySocial(r);
+        else social.err = r.status === 401 ? "This device's key no longer matches your account." : r.status === 503 ? "Friends server isn't configured yet." : "Can't reach the server right now.";
+        updateSidebar();
+        if (currentView === "friends") renderFriends();
+      }
+      const ago = t => { const m = Math.floor((Date.now() - t) / 60000); return m < 3 ? "online now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m / 60) + " h ago" : Math.floor(m / 1440) + " d ago"; };
+      const isOn = t => Date.now() - t < 3 * 60000;
+      function randKey() { const a = new Uint8Array(32); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2, "0")).join(""); }
+      function renderFriends() {
+        const v = $("friendsView");
+        if (!account) {
+          v.innerHTML = `<h1>👥 Friends</h1>
+            <div class="soc-card"><h2>Pick your username</h2>
+              <p>Your username is how friends find you. 3–20 letters, numbers or underscores — and no two players can share one.</p>
+              <div class="soc-row"><input class="soc-input" id="unInput" maxlength="20" placeholder="e.g. KnightRider" autocomplete="off" spellcheck="false"><button class="soc-btn" id="unClaim">Claim it</button></div>
+              <div class="un-hint" id="unHint"></div>
+              <details class="soc-more"><summary>Already have an account on another device?</summary>
+                <p style="margin-top:8px">Enter your username and recovery key.</p>
+                <div class="soc-row"><input class="soc-input" id="lgName" maxlength="20" placeholder="Username" autocomplete="off"><input class="soc-input" id="lgKey" placeholder="Recovery key" autocomplete="off"><button class="soc-btn ghost" id="lgGo">Log in</button></div>
+                <div class="un-hint" id="lgHint"></div></details>
+            </div>`;
+          return;
+        }
+        const a = achStats();
+        const inc = social.incoming.map(f => `<div class="friend-row"><span class="av">${esc(f.avatar)}</span><div class="grow"><div class="nm">${esc(f.name)}</div><div class="sub">Rating ${f.elo}</div></div><button class="soc-btn sm" data-fa="accept" data-u="${esc(f.name)}">Accept</button><button class="soc-btn sm ghost" data-fa="decline" data-u="${esc(f.name)}">Decline</button></div>`).join("");
+        const fr = social.friends.slice().sort((x, y) => y.seen - x.seen).map(f => `<div class="friend-row"><span class="av">${esc(f.avatar)}</span><div class="grow"><div class="nm">${esc(f.name)}</div><div class="sub"><span class="dot${isOn(f.seen) ? " on" : ""}"></span>${ago(f.seen)} · 🔥 ${f.streak} · 🏆 ${f.ach}</div></div><div class="lb-elo">${f.elo}</div><button class="soc-btn sm ghost" data-fa="remove" data-u="${esc(f.name)}" title="Remove friend">✕</button></div>`).join("");
+        const out = social.outgoing.map(n => `<div class="friend-row"><span class="av">⏳</span><div class="grow"><div class="nm">${esc(n)}</div><div class="sub">Request sent</div></div><button class="soc-btn sm ghost" data-fa="cancel" data-u="${esc(n)}">Cancel</button></div>`).join("");
+        v.innerHTML = `<h1>👥 Friends</h1>
+          ${social.err ? `<div class="soc-card" style="border-color:#e5534b">${esc(social.err)}</div>` : ""}
+          <div class="soc-card me-card"><span class="big">${esc(playerStats.avatar || "😎")}</span>
+            <div style="flex:1"><b>${esc(account.user)}</b><div class="muted" style="margin:0">Rating ${playerStats.elo} · Level ${levelOf(a.pts)} · 🔥 ${effStreak()} · 🏆 ${a.n}/${a.total}</div></div>
+            <button class="soc-btn ghost sm" id="keyToggle">${showKey ? "Hide" : "Show"} recovery key</button><button class="soc-btn ghost sm" id="acctOut">Log out</button></div>
+          ${showKey ? `<div class="soc-card"><h2>🔑 Recovery key</h2><p>Save this somewhere safe. It's the only way to log in on another device. Never share it.</p><div class="key-box">${esc(account.secret)}</div><button class="soc-btn sm" id="keyCopy">Copy</button></div>` : ""}
+          <div class="soc-card"><h2>Add a friend</h2><div class="soc-row"><input class="soc-input" id="frInput" maxlength="20" placeholder="Their exact username" autocomplete="off"><button class="soc-btn" id="frSend">Send request</button></div><div class="un-hint" id="frHint">${esc(social.msg)}</div></div>
+          ${inc ? `<div class="soc-card"><h2>Friend requests (${social.incoming.length})</h2>${inc}</div>` : ""}
+          <div class="soc-card"><h2>Your friends (${social.friends.length})</h2>${fr || `<p>No friends yet — send a request using their username.</p>`}</div>
+          ${out ? `<div class="soc-card"><h2>Waiting for a reply</h2>${out}</div>` : ""}`;
+      }
+      async function renderBoard() {
+        const v = $("boardView");
+        v.innerHTML = `<h1>📊 Leaderboard</h1><div class="soc-card" id="lbBody"><p>Loading…</p></div>`;
+        const r = await api({ op: "board" });
+        if (!r.ok) { $("lbBody").innerHTML = `<p>Couldn't load the leaderboard right now.</p>`; return; }
+        boardData = r.board || [];
+        const friends = new Set(social.friends.map(f => f.name.toLowerCase()));
+        const me = account ? account.user.toLowerCase() : "";
+        $("lbBody").innerHTML = boardData.length ? boardData.map((x, i) => {
+          const l = x.name.toLowerCase();
+          return `<div class="lb-row${l === me ? " me" : friends.has(l) ? " fr" : ""}"><span class="lb-rank">${i + 1}</span><span class="av">${esc(x.avatar)}</span><div class="grow"><div class="nm">${esc(x.name)}${l === me ? " (you)" : ""}</div><div class="sub">${x.games} games${friends.has(l) ? " · friend" : ""}</div></div><div class="lb-elo">${x.elo}</div></div>`;
+        }).join("") : `<p>Nobody is on the board yet. Pick a username on the Friends page and finish a game to be the first!</p>`;
+      }
+      $("friendsView").addEventListener("input", e => {
+        if (e.target.id === "unInput") {
+          const n = e.target.value.trim(), h = $("unHint");
+          clearTimeout(unTimer);
+          if (!n) { h.textContent = ""; h.className = "un-hint"; return; }
+          if (!UNAME.test(n)) { h.textContent = "3–20 characters: letters, numbers or _"; h.className = "un-hint bad"; return; }
+          h.textContent = "Checking…"; h.className = "un-hint";
+          unTimer = setTimeout(async () => {
+            const r = await api({ op: "check", user: n });
+            if ($("unInput") && $("unInput").value.trim() === n) {
+              if (!r.ok) { h.textContent = "Can't reach the server right now."; h.className = "un-hint bad"; }
+              else if (r.available) { h.textContent = "✅ " + n + " is available"; h.className = "un-hint ok"; }
+              else { h.textContent = "❌ " + (r.reason || "Already taken"); h.className = "un-hint bad"; }
+            }
+          }, 350);
+        }
+      });
+      $("friendsView").addEventListener("click", async e => {
+        const t = e.target.closest("button"); if (!t) return;
+        if (t.id === "unClaim") {
+          const n = $("unInput").value.trim(), h = $("unHint");
+          if (!UNAME.test(n)) { h.textContent = "3–20 characters: letters, numbers or _"; h.className = "un-hint bad"; return; }
+          t.disabled = true;
+          const secret = randKey();
+          const r = await api({ op: "claim", user: n, secret });
+          t.disabled = false;
+          if (r.ok) {
+            account = { user: n, secret }; saveAccount(); showKey = true; social.msg = "";
+            toast("✅ Welcome, " + n + "!"); bump("signedIn"); updateSidebar(); renderHeaderStats(); await socialSync(); renderFriends();
+          } else { h.textContent = r.status === 409 ? "❌ That username is taken or reserved" : r.status === 503 ? "Friends server isn't set up yet" : "Couldn't claim it — try again"; h.className = "un-hint bad"; }
+        } else if (t.id === "lgGo") {
+          const n = $("lgName").value.trim(), k = $("lgKey").value.trim().toLowerCase(), h = $("lgHint");
+          if (!UNAME.test(n) || !/^[a-f0-9]{64}$/.test(k)) { h.textContent = "Check the username and key."; h.className = "un-hint bad"; return; }
+          const r = await api({ op: "login", user: n, secret: k });
+          if (r.ok) { account = { user: r.name || n, secret: k }; saveAccount(); applySocial(r); toast("✅ Logged in as " + account.user); updateSidebar(); renderHeaderStats(); socialSync(); renderFriends(); }
+          else { h.textContent = "That username and key don't match."; h.className = "un-hint bad"; }
+        } else if (t.id === "frSend") {
+          const n = $("frInput").value.trim();
+          if (!UNAME.test(n)) { social.msg = "Enter a valid username."; $("frHint").textContent = social.msg; $("frHint").className = "un-hint bad"; return; }
+          const r = await api(Object.assign({ op: "request", other: n }, authBody()));
+          if (r.ok) { applySocial(r); social.msg = social.friends.some(f => f.name.toLowerCase() === n.toLowerCase()) ? "🎉 You're now friends with " + n : "Request sent to " + n; }
+          else social.msg = r.status === 404 ? "No player with that username." : r.error || "Couldn't send the request.";
+          renderFriends(); $("frHint").className = "un-hint " + (r.ok ? "ok" : "bad"); updateSidebar();
+        } else if (t.dataset.fa) {
+          const r = await api(Object.assign({ op: t.dataset.fa, other: t.dataset.u }, authBody()));
+          if (r.ok) applySocial(r); renderFriends(); updateSidebar();
+        } else if (t.id === "keyToggle") { showKey = !showKey; renderFriends(); }
+        else if (t.id === "keyCopy") { try { await navigator.clipboard.writeText(account.secret); toast("Recovery key copied"); } catch (er) { toast("Select the key and copy it manually"); } }
+        else if (t.id === "acctOut") {
+          if (confirm("Log out of " + account.user + " on this device? Make sure you saved your recovery key — you'll need it to log back in.")) {
+            account = null; saveAccount(); social = { friends: [], incoming: [], outgoing: [], err: "", msg: "" }; showKey = false; updateSidebar(); renderHeaderStats(); renderFriends();
+          }
+        }
+      });
+
+      // ===== Confetti =====
+      function confetti() {
+        try {
+          const cv = document.createElement("canvas"); cv.id = "confettiCv";
+          cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+          const g = cv.getContext("2d"), cols = ["#81b64c", "#f5c542", "#5a82ff", "#e5534b", "#c878ff", "#fff"];
+          const ps = Array.from({ length: 140 }, () => ({ x: innerWidth / 2 + (Math.random() - 0.5) * 200, y: innerHeight * 0.4, vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4, s: 5 + Math.random() * 6, c: cols[(Math.random() * cols.length) | 0], r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4 }));
+          let f = 0;
+          (function step() {
+            g.clearRect(0, 0, cv.width, cv.height);
+            ps.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.38; p.vx *= 0.99; p.r += p.vr; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 3, p.s, p.s / 1.6); g.restore(); });
+            if (++f < 130) requestAnimationFrame(step); else cv.remove();
+          })();
+        } catch (e) {}
+      }
 
       // ===== Google sign-in + optional cloud sync =====
       // To switch on Google sign-in: create an OAuth "Web application" client ID in Google Cloud Console,
@@ -2241,7 +2456,7 @@
 
       document.addEventListener("keydown", e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if ($("achView").style.display === "block") return;
+        if (currentView !== "play") return;
         const tag = (e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "select" || tag === "textarea") return;
         const k = e.key.toLowerCase();
@@ -2267,7 +2482,9 @@
       renderHeaderStats();
       startNewGame();
       initGoogle();
-      showView(location.hash === "#achievements" ? "ach" : "play");
+      showView(({ "#achievements": "ach", "#ach": "ach", "#friends": "friends", "#board": "board" })[location.hash] || "play");
+      if (account) socialSync();
+      setInterval(() => { if (account && !document.hidden) socialSync(); }, 60000);
     })();
   </script>
 </body>
